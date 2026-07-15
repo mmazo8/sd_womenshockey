@@ -114,7 +114,8 @@ body.landing {
 .hero__media {
   position: relative;
   border-top-left-radius: var(--radius-lg);
-  min-height: 80vh;
+  /* fill from the top of the hero down to the bottom of the viewport */
+  min-height: calc(100vh - var(--header-h) - var(--space-4));
   display: flex;
   align-items: flex-end;
   /* note: overflow NOT hidden, so content can overhang the left edge */
@@ -951,4 +952,40 @@ body.landing {
   height: 20px;
   accent-color: var(--color-accent);
   cursor: pointer;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 860px) {
+  /* smaller logo on mobile → shorter header.
+     Keep this in sync with .brand__logo below. */
+  :root { --header-h: 98px; }
+
+  .site-header__inner { align-items: center; }
+
+  .brand__logo {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    object-fit: cover;
+  }
+
+  /* Hero: drop the desktop left inset and the negative overhang,
+     which push the headline off-screen at narrow widths. */
+  .hero {
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+
+  .hero__content {
+    padding: var(--space-5) 0 var(--space-6);
+  }
+
+  .hero__title,
+  .hero__lead {
+    margin-left: 0;
+  }
+
+  .hero__text { max-width: none; }
 }
