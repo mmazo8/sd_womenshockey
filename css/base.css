@@ -24,13 +24,13 @@
   --font-body:    'Archivo Narrow', system-ui, sans-serif;
 
   /* Fluid type scale (clamps from mobile → desktop) */
-  --fs-xs:   clamp(0.75rem, 0.72rem + 0.15vw, 0.85rem);
-  --fs-sm:   clamp(0.875rem, 0.84rem + 0.2vw, 1rem);
-  --fs-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-  --fs-lg:   clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  --fs-xl:   clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
-  --fs-2xl:  clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
-  --fs-3xl:  clamp(3rem, 2rem + 4.5vw, 6rem);
+  --fs-xs:   clamp(0.7rem, 0.67rem + 0.13vw, 0.78rem);
+  --fs-sm:   clamp(0.8rem, 0.77rem + 0.17vw, 0.9rem);
+  --fs-base: clamp(0.9rem, 0.86rem + 0.2vw, 1rem);
+  --fs-lg:   clamp(1.05rem, 0.95rem + 0.45vw, 1.25rem);
+  --fs-xl:   clamp(1.4rem, 1.15rem + 1vw, 1.95rem);
+  --fs-2xl:  clamp(1.8rem, 1.3rem + 2.1vw, 3rem);
+  --fs-3xl:  clamp(2.3rem, 1.6rem + 3.4vw, 4.5rem);
 
   --lh-tight: 1.05;
   --lh-snug:  1.25;
@@ -48,6 +48,7 @@
   --space-9:  6rem;
 
   /* ---- Layout ---- */
+  --header-h: 128px;         /* approx. site header height (logo + padding) */
   --container-max: 1200px;   /* max content width            */
   --gutter: clamp(1rem, 4vw, 2.5rem); /* page side padding   */
   --radius: 4px;
@@ -214,6 +215,10 @@ p + p { margin-top: var(--space-4); }
   white-space: nowrap;
   border: 0;
 }
+
+/* Temporarily hide markup without deleting it.
+   Remove this class from the element to bring the content back. */
+.is-hidden { display: none !important; }
 
 /* Respect reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
