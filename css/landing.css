@@ -957,7 +957,7 @@ body.landing {
 /* ============================================================
    RESPONSIVE
    ============================================================ */
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
   /* smaller logo on mobile → shorter header.
      Keep this in sync with .brand__logo below. */
   :root { --header-h: 98px; }
