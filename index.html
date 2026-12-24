@@ -27,22 +27,22 @@
           </span>
         </a>
 
-        <button class="nav-toggle is-hidden" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="18" x2="21" y2="18"/>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+          <svg viewBox="0 0 19 7" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="square" aria-hidden="true">
+            <line x1="5" y1="0.5" x2="19" y2="0.5"/>
+            <line x1="0" y1="3.5" x2="19" y2="3.5"/>
+            <line x1="9" y1="6.5" x2="19" y2="6.5"/>
           </svg>
         </button>
 
-        <nav class="nav is-hidden" id="primary-nav" aria-label="Primary">
+        <nav class="nav" id="primary-nav" aria-label="Primary">
           <ul class="nav__list">
             <li><a class="nav__link" href="leagues.html">Womens Leagues</a></li>
             <li><a class="nav__link" href="#learn">Learn to Play</a></li>
             <li><a class="nav__link" href="contact.html">Contact Us</a></li>
           </ul>
         </nav>
-        <div class="nav-scrim is-hidden" aria-hidden="true"></div>
+        <div class="nav-scrim" aria-hidden="true"></div>
       </div>
     </header>
 
@@ -57,14 +57,14 @@
             <h1 class="hero__title" id="hero-title">San Diego<br>Women&rsquo;s Hockey</h1>
             <div class="hero__lead">
               <p class="hero__text">A San Diego league for women of all skill levels to play, improve, and be part of the game.</p>
-              <a href="#contact" class="btn btn--accent">Coming Soon</a>
+              <a href="contact.html" class="btn btn--accent">Join our league&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ===== CAROUSEL ===== (TEMP hidden — remove .is-hidden to restore) -->
-      <section class="gallery is-hidden" aria-label="Photos from our games">
+      <!-- ===== CAROUSEL ===== -->
+      <section class="gallery" aria-label="Photos from our games">
         <ul class="gallery__track" tabindex="0" aria-label="Scrollable photo gallery">
           <li class="gallery__item"><img src="assets/gallery-1.png" alt="Players face off at center ice."></li>
           <li class="gallery__item"><img src="assets/gallery-2.png" alt="Teammates celebrating on the ice."></li>
@@ -90,8 +90,8 @@
         </div>
       </section>
 
-      <!-- ===== LEAGUES ===== (TEMP hidden — remove .is-hidden to restore) -->
-      <section class="leagues section section--alt is-hidden" id="leagues" aria-labelledby="leagues-title">
+      <!-- ===== LEAGUES ===== -->
+      <section class="leagues section section--alt" id="leagues" aria-labelledby="leagues-title">
         <div class="container">
           <div class="leagues__head">
             <p class="eyebrow">Womens Leagues</p>
@@ -135,8 +135,8 @@
         </div>
       </section>
 
-          <!-- ===== HOBBY CTA ===== (TEMP hidden — remove .is-hidden to restore) -->
-      <section class="hobby is-hidden" id="learn" aria-labelledby="hobby-title">
+          <!-- ===== HOBBY CTA ===== -->
+      <section class="hobby" id="learn" aria-labelledby="hobby-title">
         <span class="hobby__watermark" aria-hidden="true">San&nbsp;Diego Women&rsquo;s Hockey</span>
         <div class="container hobby__inner">
           <div class="hobby__media">
@@ -149,16 +149,16 @@
           </div>
         </div>
       </section>
-      <!-- ===== PHOTO & VIDEO GALLERY ===== (TEMP hidden — remove .is-hidden to restore) -->
-      <section class="photos is-hidden" id="gallery" aria-labelledby="photos-title">
+      <!-- ===== PHOTO & VIDEO GALLERY ===== -->
+      <section class="photos" id="gallery" aria-labelledby="photos-title">
         <h2 class="visually-hidden" id="photos-title">Photo and video gallery</h2>
         <ul class="photos__grid" id="gallery-grid">
           <!-- items injected by js/main.js from the GALLERY_ITEMS list -->
         </ul>
       </section>
 
-      <!-- ===== CONTACT ===== -->
-      <section class="contact" id="contact" aria-labelledby="contact-title">
+      <!-- ===== CONTACT ===== (hidden — the form lives on contact.html; remove .is-hidden to restore) -->
+      <section class="contact is-hidden" id="contact" aria-labelledby="contact-title">
         <div class="container contact__inner">
           <div class="contact__form-col">
             <p class="eyebrow">Interested?</p>
@@ -257,8 +257,8 @@
       </section>
     </main>
 
-    <!-- ===== LIGHTBOX ===== (TEMP hidden — remove .is-hidden to restore) -->
-    <div class="lightbox is-hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Media viewer" hidden>
+    <!-- ===== LIGHTBOX ===== -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media viewer" hidden>
       <button class="lightbox__close" type="button" aria-label="Close">&times;</button>
       <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous">&#8249;</button>
       <figure class="lightbox__figure">

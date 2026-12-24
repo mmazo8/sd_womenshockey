@@ -971,6 +971,36 @@ body.landing {
     object-fit: cover;
   }
 
+  /* Mobile nav: collapse links behind a toggle */
+  .nav-toggle { display: inline-flex; }
+
+  .nav {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(80vw, 320px);
+    background: var(--color-quaternary);
+    padding: var(--space-8) var(--space-6);
+    transform: translateX(100%);
+    transition: transform var(--transition);
+    z-index: 100;
+  }
+  .nav[data-open="true"] { transform: translateX(0); }
+
+  .nav__list { flex-direction: column; align-items: flex-start; gap: var(--space-5); }
+  .nav__link { font-size: var(--fs-xl); }
+
+  /* dim background when menu open */
+  .nav-scrim {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition);
+    z-index: 90;
+  }
+  .nav-scrim[data-open="true"] { opacity: 1; visibility: visible; }
+
   /* Hero: drop the desktop left inset and the negative overhang,
      which push the headline off-screen at narrow widths. */
   .hero {
@@ -988,4 +1018,68 @@ body.landing {
   }
 
   .hero__text { max-width: none; }
+
+  /* Carousel: full-bleed, no left indent */
+  .gallery__item { width: 78vw; }
+
+  /* Sticker: centered, overlapping the carousel, a touch smaller */
+  .sticker {
+    left: 50%;
+    right: auto;
+    bottom: var(--space-5);
+    transform: translateX(-50%) skewX(-12deg);
+    font-size: clamp(1rem, 0.85rem + 1.2vw, 1.4rem);
+    padding: var(--space-3) var(--space-5);
+    white-space: nowrap;
+  }
+
+  .leagues__grid { grid-template-columns: 1fr; }
+
+  .hobby__inner { grid-template-columns: 1fr; gap: var(--space-6); }
+  .hobby__media { order: -1; }                 /* photo above text */
+  .hobby__watermark,
+  .league-detail__watermark {
+    font-size: clamp(4rem, 30vw, 9rem);
+    line-height: 0.82;
+    width: 110%;
+    word-break: break-word;
+    align-items: stretch;
+  }
+
+  .gallery { padding-left: 0; padding-right: 0; padding-bottom: var(--space-1); }
+
+  .lightbox { flex-direction: column; }
+  .lightbox__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .lightbox__nav--prev { left: var(--space-3); }
+  .lightbox__nav--next { right: var(--space-3); }
+
+  .photos__grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 160px;
+    min-height: auto;
+  }
+  .photos__item:nth-child(9n + 1),
+  .photos__item:nth-child(9n + 5),
+  .photos__item:nth-child(9n + 8) {
+    grid-row: span 1;
+  }
+
+  .site-footer__inner { flex-direction: column; align-items: center; gap: var(--space-6); text-align: center; }
+  .site-footer__contact { align-items: center; }
+
+  .hobby { padding-block: var(--space-7); }
+}
+
+/* tablet: two columns */
+@media (min-width: 861px) and (max-width: 1024px) {
+  .leagues__grid { grid-template-columns: repeat(2, 1fr); }
+  .photos__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 861px) {
+  .nav-toggle, .nav-scrim { display: none; }
 }
