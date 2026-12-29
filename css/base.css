@@ -62,7 +62,7 @@
   --transition: 180ms ease;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1079px) {
   :root { --header-h: 68px; }
 }
 

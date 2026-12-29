@@ -135,7 +135,7 @@ body.landing {
 .nav__link:hover, .nav__link[aria-current] { color: var(--color-accent); text-decoration: none; }
 .nav__social { color: #fff; font-size: var(--fs-lg); text-decoration: underline; text-underline-offset: 4px; }
 
-@media (min-width: 861px) {
+@media (min-width: 1080px) {
   .brand__logo { width: 68px; height: 68px; }
   .brand__name { font-size: 1.3rem; }
   .nav {
@@ -181,7 +181,7 @@ body.landing {
 }
 
 /* narrow laptops and tablets: shorter button text so the menu fits */
-@media (min-width: 861px) and (max-width: 1200px) {
+@media (min-width: 1080px) and (max-width: 1400px) {
   .brand__logo { width: 56px; height: 56px; }
   .brand__name { font-size: 1.1rem; }
   .site-header__join-more { display: none; }
@@ -309,11 +309,15 @@ body.landing {
 
 @media (min-width: 861px) {
   .tiles { padding-bottom: var(--space-9); }
-  .tiles__row { grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .tiles__row { grid-template-columns: repeat(2, 1fr); gap: var(--space-7) 0; }
   .tile__media { aspect-ratio: 8 / 7; }
   .tile__text { padding-inline: var(--space-5); max-width: 36ch; }
 }
 
+@media (min-width: 1200px) {
+  .tiles__row { grid-template-columns: repeat(4, 1fr); }
+  .tile__media { aspect-ratio: 1; }
+}
 /* ============================================================
    ON THE ICE — statements at center ice, photos skating past.
    Without motion it is a simple list of statements and photos.
@@ -643,6 +647,15 @@ body.landing {
   color: #fff;
   clip-path: polygon(0 0, 100% var(--cut), 100% 100%, 0 100%);
 }
+.league-detail--dark {
+  --watermark-color: #fff;
+  --watermark-opacity: 0.06;
+  background: #001d45;
+  color: #fff;
+}
+.league-detail--dark .league-detail__title { color: var(--color-accent); }
+.league-detail .jersey { width: min(80vw, 330px); max-width: none; }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-5); padding-left: 0.35rem; }
 .league-detail__inner { position: relative; z-index: 1; display: grid; gap: var(--space-6); }
 .league-detail__content { display: grid; gap: var(--space-5); justify-items: start; }
 .league-detail__content p { font-size: var(--fs-lg); line-height: 1.4; max-width: 44ch; margin: 0; }
@@ -697,6 +710,7 @@ body.landing {
   .league-detail__inner { grid-template-columns: 1.7fr 1fr; align-items: center; gap: var(--space-8); }
   .league-detail__media { order: 0; }
   .league-detail__media img { width: 100%; max-width: 420px; }
+  .league-detail .jersey { width: 100%; max-width: 480px; }
   .league-detail--alt .league-detail__inner { grid-template-columns: 1fr 1.7fr; }
   .league-detail--alt .league-detail__media { order: -1; }
   .facts { grid-template-columns: repeat(3, auto); gap: var(--space-5); }
@@ -745,6 +759,215 @@ body.landing {
   .faq { padding-bottom: var(--space-9); }
   .faq__inner { display: grid; grid-template-columns: 1fr 1.6fr; gap: var(--space-8); align-items: start; }
   .faq__title { position: sticky; top: calc(var(--header-h) + var(--space-6)); }
+}
+
+/* ============================================================
+   EVENTS — rows used on the home page and the calendar
+   ============================================================ */
+.event--poway     { --type: var(--color-accent); --type-ink: var(--color-quaternary); }
+.event--pickup    { --type: var(--color-primary); --type-ink: #fff; }
+.event--clinic    { --type: #b3142d; --type-ink: #fff; }
+.event--valkyries { --type: #001d45; --type-ink: #fff; }
+.event--community { --type: var(--team-bandits); --type-ink: #fff; }
+
+.events { border-bottom: 3px solid var(--color-quaternary); margin-bottom: var(--space-6); }
+.event {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr;
+  gap: var(--space-2) var(--space-4);
+  align-items: start;
+  padding-block: var(--space-4);
+  border-top: 3px solid var(--color-quaternary);
+  color: var(--color-quaternary);
+}
+.event p { margin: 0; }
+.event__date, .event__title, .event__type {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 75%;
+  text-transform: uppercase;
+}
+.event__date { display: grid; line-height: 0.9; }
+.event__month { font-size: var(--fs-lg); }
+.event__day { font-size: 3.6rem; line-height: 0.85; }
+.event__title { font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.2rem); line-height: 0.98; }
+.event__meta { font-size: var(--fs-lg); line-height: 1.3; padding-top: var(--space-2); }
+.event__note { font-size: var(--fs-base); line-height: 1.35; padding-top: var(--space-1); }
+.event__side { grid-column: 2; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding-left: 0.25rem; }
+.event__type {
+  position: relative;
+  isolation: isolate;
+  padding: 0.35rem 0.9rem;
+  font-size: 1rem;
+  font-stretch: 80%;
+  color: var(--type-ink);
+}
+.event__type::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--type); transform: skewX(var(--slant)); }
+.event__link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; font-size: var(--fs-lg); text-decoration: underline; text-underline-offset: 4px; }
+
+.upcoming { background: #eef4fa; padding-block: var(--space-8); }
+.upcoming__title { font-size: var(--fs-2xl); margin-bottom: var(--space-5); }
+
+@media (min-width: 861px) {
+  .event { grid-template-columns: 6.5rem 1fr auto; gap: var(--space-5); align-items: center; }
+  .event__day { font-size: 4.6rem; }
+  .event__side { grid-column: auto; flex-direction: column; align-items: flex-end; }
+  .upcoming { padding-block: var(--space-9); }
+}
+
+/* ============================================================
+   CALENDAR PAGE
+   ============================================================ */
+.cal-head { background: var(--color-primary); padding-block: var(--space-7) calc(var(--space-7) + 5vw); }
+.cal-head__title { color: #fff; font-size: var(--fs-3xl); margin-bottom: var(--space-4); }
+.cal-head__text { font-size: var(--fs-lg); line-height: 1.4; max-width: 60ch; margin-bottom: var(--space-5); }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-4); padding-left: 0.3rem; }
+.chip {
+  position: relative;
+  isolation: isolate;
+  min-height: 2.9rem;
+  padding: 0 1.1rem;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 80%;
+  text-transform: uppercase;
+  font-size: var(--fs-base);
+  cursor: pointer;
+}
+.chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: skewX(var(--slant));
+  border: 2px solid #fff;
+  transition: background var(--transition);
+}
+.chip:hover::before { background: rgba(255, 255, 255, 0.18); }
+.chip[aria-pressed="true"] { color: var(--color-quaternary); }
+.chip[aria-pressed="true"]::before { background: var(--color-accent); border-color: var(--color-accent); }
+
+.cal {
+  margin-top: -5vw;
+  padding-block: calc(5vw + var(--space-6)) var(--space-8);
+  background: #eef4fa;
+  color: var(--color-quaternary);
+  clip-path: polygon(0 5vw, 100% 0, 100% 100%, 0 100%);
+}
+.cal__bar { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4); padding-right: 0.4rem; }
+.cal__month { flex: 1; font-size: clamp(1.6rem, 0.8rem + 4.2vw, 4.8rem); }
+.cal__month:focus { outline: none; }
+.cal__move {
+  width: 3.25rem;
+  height: 3.25rem;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transform: skewX(var(--slant));
+  transition: background var(--transition);
+}
+.cal__move span { display: block; transform: skewX(12deg); }
+.cal__move:hover { background: var(--color-quaternary); }
+
+.cal__board { background: var(--color-line); border: 1px solid var(--color-line); margin-bottom: var(--space-7); }
+.cal__week, .cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; }
+.cal__week { background: var(--color-quaternary); color: #fff; }
+.cal__week span { padding: 0.5rem 0; text-align: center; font-weight: 700; font-size: 0.95rem; }
+.cal__week abbr { text-decoration: none; }
+.cal__day, .cal__blank { min-height: 3.6rem; background: #fff; }
+.cal__blank { background: #e4ecf5; }
+.cal__day {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  padding: 0.35rem 2px;
+  border: 0;
+  text-align: left;
+  color: var(--color-quaternary);
+}
+button.cal__day { cursor: pointer; }
+.cal__num { width: 100%; text-align: center; font-weight: 700; font-size: 1.05rem; line-height: 1.6rem; }
+.is-past { background: #f3f6fa; }
+.is-past .cal__num { color: #5a6a82; }
+.is-today .cal__num { width: 1.6rem; margin-inline: calc(50% - 0.8rem); background: var(--color-accent); color: var(--color-quaternary); }
+button.cal__day:hover { background: #dfeafa; }
+.cal__day[aria-pressed="true"] { background: var(--color-secondary); box-shadow: inset 0 0 0 3px var(--color-primary); }
+/* phones: colored marks; the names are in the list below */
+.cal__event { width: 0.95rem; height: 0.5rem; overflow: hidden; background: var(--type); text-indent: 3rem; white-space: nowrap; transform: skewX(var(--slant)); }
+
+.cal__list-title { font-size: var(--fs-2xl); margin-bottom: var(--space-5); }
+.cal__empty { display: grid; justify-items: start; gap: var(--space-4); padding: var(--space-5) 0 var(--space-6); border-top: 3px solid var(--color-quaternary); font-size: var(--fs-lg); }
+.cal__empty .btn { margin-left: 0.35rem; }
+
+@media (min-width: 861px) {
+  .cal__day, .cal__blank { min-height: 7.6rem; }
+  .cal__day { flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; align-items: stretch; padding: 0.5rem; }
+  .cal__num { text-align: left; }
+  .is-today .cal__num { text-align: center; margin-inline: 0; }
+  .cal__event {
+    width: auto;
+    height: auto;
+    padding: 0.25rem 0.5rem;
+    color: var(--type-ink);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.15;
+    text-indent: 0;
+    white-space: normal;
+    transform: none;
+  }
+}
+
+/* ============================================================
+   VALKYRIES PAGE — black, gold and blue from the jerseys
+   ============================================================ */
+.valk-hero, .valk-about { --gold: #e2b062; --ice: #12b4e0; background: #07090d; color: #fff; }
+.valk-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-6) calc(var(--space-8) + 5vw);
+}
+/* two slanted light bars behind the jerseys */
+.valk-hero::before {
+  content: "";
+  position: absolute;
+  inset: -10% 0;
+  background: linear-gradient(90deg, transparent 24%, #0b5f78 24% 47%, transparent 47% 53%, #6d5226 53% 76%, transparent 76%);
+  transform: skewX(var(--slant));
+  opacity: 0.75;
+}
+.valk-hero__inner { position: relative; }
+.valk-hero__title { color: var(--gold); text-align: center; font-size: min(18.5vw, 15rem); line-height: 0.85; }
+.valk-hero__jerseys { display: grid; justify-items: center; gap: var(--space-6); margin-top: var(--space-5); }
+.valk-hero .jersey { width: min(100%, 26rem); height: auto; }
+.valk-team { position: relative; margin-top: -5vw; clip-path: polygon(0 5vw, 100% 0, 100% 100%, 0 100%); overflow: hidden; background: #07090d; }
+.valk-team__photo { display: block; width: 100%; height: auto; }
+.valk-about { padding-block: var(--space-8); }
+.valk-about__title { color: var(--gold); font-size: var(--fs-3xl); margin-bottom: var(--space-5); }
+.valk-about__lead { font-size: var(--fs-xl, 1.5rem); line-height: 1.3; }
+.valk-about p { margin-bottom: var(--space-5); max-width: 44ch; }
+
+@media (min-width: 700px) {
+  .valk-hero__jerseys { grid-template-columns: 1fr 1fr; gap: clamp(1rem, 4vw, 4rem); margin-top: calc(var(--space-6) * -1); }
+  .valk-hero .jersey { width: 100%; max-width: 36rem; }
+  .valk-hero .jersey--white { margin-top: 3rem; }
+}
+@media (min-width: 861px) {
+  .valk-about { padding-block: var(--space-9); }
+  .valk-about__inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--space-8); align-items: center; }
+  .valk-about__title { margin: 0; }
 }
 
 /* ============================================================

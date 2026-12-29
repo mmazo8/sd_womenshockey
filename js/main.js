@@ -9,8 +9,8 @@
     }
   } else {
     // Live Server and other previews only know the .html names
-    document.querySelectorAll('a[href^="/leagues"], a[href^="/contact"]').forEach((a) => {
-      a.setAttribute('href', a.getAttribute('href').replace(/^\/(leagues|contact)/, '/$1.html'));
+    document.querySelectorAll('a[href^="/leagues"], a[href^="/contact"], a[href^="/calendar"], a[href^="/valkyries"]').forEach((a) => {
+      a.setAttribute('href', a.getAttribute('href').replace(/^\/(leagues|contact|calendar|valkyries)/, '/$1.html'));
     });
   }
 })();
@@ -32,7 +32,7 @@
   });
 
   // the full-screen menu only exists on phones
-  window.matchMedia('(min-width: 861px)').addEventListener('change', () => setOpen(false));
+  window.matchMedia('(min-width: 1080px)').addEventListener('change', () => setOpen(false));
 
   // Close on link click or Escape
   nav.querySelectorAll('.nav__link').forEach((link) =>

@@ -209,9 +209,15 @@
   });
 
   reveal('.tile__label', { y: 50, scale: 0.8 }, 0.12);
-  reveal('.teams__title, .faq__title, .league-detail__title', { x: -70 });
+  reveal('.teams__title, .upcoming__title, .cal-head__title, .faq__title, .league-detail__title', { x: -70 });
   reveal('.league-detail__content > :not(.league-detail__title):not(.facts), .fact', { y: 36 }, 0.07);
-  reveal('.league-detail__media img', { scale: 0.7, rotation: -10 });
+  reveal('.upcoming .event', { y: 40 }, 0.08);
+  if (document.querySelector('.valk-hero')) {
+    gsap.from('.valk-hero__title', { yPercent: 40, opacity: 0, duration: 0.9, ease: 'power3.out' });
+    gsap.from('.valk-hero .jersey', { y: 140, rotation: (i) => (i ? 8 : -8), opacity: 0, duration: 1.1, stagger: 0.15, delay: 0.15, ease: 'power3.out' });
+    gsap.fromTo('.valk-team__photo', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.valk-team', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+  }
+  reveal('.league-detail__media img, .valk-about__title', { scale: 0.7, rotation: -10 });
   reveal('.photos__item', { y: 60 }, 0.06);
   reveal('.faq__item', { y: 30 }, 0.06);
   reveal('.contact__title', { x: -70 });
