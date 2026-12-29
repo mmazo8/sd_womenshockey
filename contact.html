@@ -3,14 +3,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Us &mdash; San Diego Women's Ice Hockey</title>
-  <meta name="description" content="Get in touch with San Diego Women's Ice Hockey. Reach our Poway and UTC league directors or send us a message.">
+  <title>Contact Us | San Diego Women's Ice Hockey</title>
+  <meta name="description" content="Ready to play women's hockey in San Diego? Send us a message or reach the Poway league and UTC pickup directors directly. All skill levels welcome.">
+  <link rel="canonical" href="https://sdwomenshockey.com/contact.html">
+
+  <!-- Link previews (Instagram, iMessage, Facebook, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="San Diego Women's Ice Hockey">
+  <meta property="og:title" content="Contact Us | San Diego Women's Ice Hockey">
+  <meta property="og:description" content="Ready to play women's hockey in San Diego? Send us a message or reach the Poway league and UTC pickup directors directly. All skill levels welcome.">
+  <meta property="og:url" content="https://sdwomenshockey.com/contact.html">
+  <meta property="og:image" content="https://sdwomenshockey.com/assets/social-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A goalie defending the net during a San Diego women's ice hockey game.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/landing.css">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Structured data: tells search engines who we are. Keep it matching the visible page. -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SportsOrganization",
+      "@id": "https://sdwomenshockey.com/#organization",
+      "name": "San Diego Women's Ice Hockey",
+      "alternateName": "San Diego Women's Hockey",
+      "url": "https://sdwomenshockey.com/",
+      "logo": "https://sdwomenshockey.com/android-chrome-512x512.png",
+      "image": "https://sdwomenshockey.com/assets/social-share.jpg",
+      "description": "A San Diego league for women of all skill levels to play, improve, and be part of the game.",
+      "sport": "Ice hockey",
+      "areaServed": {
+        "@type": "City",
+        "name": "San Diego"
+      },
+      "sameAs": [
+        "https://www.instagram.com/sdwomensicehockey/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sdwomenshockey.com/#website",
+      "url": "https://sdwomenshockey.com/",
+      "name": "San Diego Women's Ice Hockey",
+      "publisher": {
+        "@id": "https://sdwomenshockey.com/#organization"
+      }
+    },
+    {
+      "@type": "ContactPage",
+      "@id": "https://sdwomenshockey.com/contact.html#webpage",
+      "url": "https://sdwomenshockey.com/contact.html",
+      "name": "Contact Us | San Diego Women's Ice Hockey",
+      "description": "Ready to play women's hockey in San Diego? Send us a message or reach the Poway league and UTC pickup directors directly. All skill levels welcome.",
+      "isPartOf": {
+        "@id": "https://sdwomenshockey.com/#website"
+      },
+      "about": {
+        "@id": "https://sdwomenshockey.com/#organization"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body class="landing">
   <a href="#main" class="skip-link">Skip to content</a>
@@ -20,7 +85,7 @@
     <header class="site-header">
       <div class="site-header__inner">
         <a class="brand" href="/" aria-label="San Diego Women's Ice Hockey home">
-          <img class="brand__logo" src="assets/logo.png" alt="">
+          <img class="brand__logo" src="assets/logo.webp" alt="" width="240" height="240">
           <span class="brand__text">
             <span class="brand__eyebrow">San Diego</span>
             <span class="brand__name">Women&rsquo;s Ice Hockey</span>
@@ -37,7 +102,7 @@
 
         <nav class="nav" id="primary-nav" aria-label="Primary">
           <ul class="nav__list">
-            <li><a class="nav__link" href="leagues.html">Womens Leagues</a></li>
+            <li><a class="nav__link" href="leagues.html">Women&rsquo;s Leagues</a></li>
             <li><a class="nav__link" href="index.html#learn">Learn to Play</a></li>
             <li><a class="nav__link" href="contact.html">Contact Us</a></li>
           </ul>
@@ -52,7 +117,7 @@
         <div class="container contact__inner">
           <div class="contact__form-col">
             <p class="eyebrow">Ready to Play</p>
-            <h2 class="contact__title" id="contact-title">Contact Us</h2>
+            <h1 class="contact__title" id="contact-title">Contact Us</h1>
 
             <form class="contact-form"
                   action="https://formspree.io/f/xkoaeper"
@@ -151,7 +216,7 @@
     <footer class="site-footer">
       <div class="site-footer__inner">
         <a class="brand brand--footer" href="/" aria-label="San Diego Women's Ice Hockey home">
-          <img class="brand__logo" src="assets/logo.png" alt="">
+          <img class="brand__logo" src="assets/logo.webp" alt="" width="240" height="240">
           <span class="brand__text">
             <span class="brand__eyebrow">San Diego</span>
             <span class="brand__name">Women&rsquo;s Ice Hockey</span>

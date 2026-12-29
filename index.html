@@ -3,14 +3,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>San Diego Women's Ice Hockey</title>
-  <meta name="description" content="A San Diego league for women of all skill levels to play, improve, and be part of the game.">
+  <title>San Diego Women's Ice Hockey | Poway League &amp; UTC Pickup</title>
+  <meta name="description" content="Women's ice hockey in San Diego for all skill levels. Join the Poway women's league, Thursday night pickup at UTC Ice, or a skills clinic. New players welcome.">
+  <link rel="canonical" href="https://sdwomenshockey.com/">
+
+  <!-- Link previews (Instagram, iMessage, Facebook, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="San Diego Women's Ice Hockey">
+  <meta property="og:title" content="San Diego Women's Ice Hockey | Poway League &amp; UTC Pickup">
+  <meta property="og:description" content="Women's ice hockey in San Diego for all skill levels. Join the Poway women's league, Thursday night pickup at UTC Ice, or a skills clinic. New players welcome.">
+  <meta property="og:url" content="https://sdwomenshockey.com/">
+  <meta property="og:image" content="https://sdwomenshockey.com/assets/social-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A goalie defending the net during a San Diego women's ice hockey game.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/landing.css">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Structured data: tells search engines who we are. Keep it matching the visible page. -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SportsOrganization",
+      "@id": "https://sdwomenshockey.com/#organization",
+      "name": "San Diego Women's Ice Hockey",
+      "alternateName": "San Diego Women's Hockey",
+      "url": "https://sdwomenshockey.com/",
+      "logo": "https://sdwomenshockey.com/android-chrome-512x512.png",
+      "image": "https://sdwomenshockey.com/assets/social-share.jpg",
+      "description": "A San Diego league for women of all skill levels to play, improve, and be part of the game.",
+      "sport": "Ice hockey",
+      "areaServed": {
+        "@type": "City",
+        "name": "San Diego"
+      },
+      "sameAs": [
+        "https://www.instagram.com/sdwomensicehockey/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sdwomenshockey.com/#website",
+      "url": "https://sdwomenshockey.com/",
+      "name": "San Diego Women's Ice Hockey",
+      "publisher": {
+        "@id": "https://sdwomenshockey.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sdwomenshockey.com/#webpage",
+      "url": "https://sdwomenshockey.com/",
+      "name": "San Diego Women's Ice Hockey | Poway League & UTC Pickup",
+      "description": "Women's ice hockey in San Diego for all skill levels. Join the Poway women's league, Thursday night pickup at UTC Ice, or a skills clinic. New players welcome.",
+      "isPartOf": {
+        "@id": "https://sdwomenshockey.com/#website"
+      },
+      "about": {
+        "@id": "https://sdwomenshockey.com/#organization"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body class="landing">
   <a href="#main" class="skip-link">Skip to content</a>
@@ -20,7 +85,7 @@
     <header class="site-header">
       <div class="site-header__inner">
         <a class="brand" href="/" aria-label="San Diego Women's Ice Hockey home">
-          <img class="brand__logo" src="assets/logo.png" alt="">
+          <img class="brand__logo" src="assets/logo.webp" alt="" width="240" height="240">
           <span class="brand__text">
             <span class="brand__eyebrow">San Diego</span>
             <span class="brand__name">Women&rsquo;s Ice Hockey</span>
@@ -37,7 +102,7 @@
 
         <nav class="nav" id="primary-nav" aria-label="Primary">
           <ul class="nav__list">
-            <li><a class="nav__link" href="leagues.html">Womens Leagues</a></li>
+            <li><a class="nav__link" href="leagues.html">Women&rsquo;s Leagues</a></li>
             <li><a class="nav__link" href="#learn">Learn to Play</a></li>
             <li><a class="nav__link" href="contact.html">Contact Us</a></li>
           </ul>
@@ -51,8 +116,8 @@
       <!-- ===== HERO ===== -->
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero__media">
-          <img class="hero__img" src="assets/hero.png"
-               alt="Players in a San Diego women's ice hockey game battling for the puck in front of the net.">
+          <img class="hero__img" src="assets/hero.webp"
+               alt="A goalie defending the net during a San Diego women's ice hockey game." width="1252" height="851" fetchpriority="high">
           <div class="hero__content">
             <h1 class="hero__title" id="hero-title">San Diego<br>Women&rsquo;s Hockey</h1>
             <div class="hero__lead">
@@ -66,11 +131,11 @@
       <!-- ===== CAROUSEL ===== -->
       <section class="gallery" aria-label="Photos from our games">
         <ul class="gallery__track" tabindex="0" aria-label="Scrollable photo gallery">
-          <li class="gallery__item"><img src="assets/gallery-1.png" alt="Players face off at center ice."></li>
-          <li class="gallery__item"><img src="assets/gallery-2.png" alt="Teammates celebrating on the ice."></li>
-          <li class="gallery__item"><img src="assets/gallery-3.png" alt="A goalie defending the net."></li>
-          <li class="gallery__item"><img src="assets/gallery-4.png" alt="Skaters racing for a loose puck."></li>
-          <li class="gallery__item"><img src="assets/gallery-5.png" alt="A player taking a shot on goal."></li>
+          <li class="gallery__item"><img src="assets/gallery-1.webp" alt="Players from both teams bumping gloves on the ice after a game." width="876" height="584" loading="lazy"></li>
+          <li class="gallery__item"><img src="assets/gallery-2.webp" alt="Players battling for the puck along the boards as a referee looks on." width="876" height="584" loading="lazy"></li>
+          <li class="gallery__item"><img src="assets/gallery-3.webp" alt="Two goalies hugging on the ice after a game." width="1095" height="730" loading="lazy"></li>
+          <li class="gallery__item"><img src="assets/gallery-4.webp" alt="San Diego women's hockey players posing for a group photo on the ice in festive jerseys." width="933" height="622" loading="lazy"></li>
+          <li class="gallery__item"><img src="assets/gallery-5.webp" alt="A goalie dropping to block the puck in front of the net." width="1252" height="851" loading="lazy"></li>
         </ul>
 
         <div class="sticker"><span>All skill levels<br>welcome!</span></div>
@@ -94,14 +159,14 @@
       <section class="leagues section section--alt" id="leagues" aria-labelledby="leagues-title">
         <div class="container">
           <div class="leagues__head">
-            <p class="eyebrow">Womens Leagues</p>
+            <p class="eyebrow">Women&rsquo;s Leagues</p>
             <h2 id="leagues-title">Find your ice</h2>
           </div>
 
           <ul class="leagues__grid">
             <li class="card">
               <div class="card__media">
-                <img src="assets/leagues-poway.png" alt="The Rinks &mdash; Poway Ice arena exterior.">
+                <img src="assets/leagues-poway.webp" alt="The Rinks &mdash; Poway Ice arena exterior." width="875" height="584" loading="lazy">
               </div>
               <div class="card__body">
                 <h3 class="card__title">Poway Women&rsquo;s League</h3>
@@ -112,7 +177,7 @@
 
             <li class="card">
               <div class="card__media">
-                <img src="assets/leagues-utc-pickup.png" alt="Welcome to UTC Ice signage at the rink entrance.">
+                <img src="assets/leagues-utc-pickup.webp" alt="Welcome to UTC Ice signage at the rink entrance." width="875" height="584" loading="lazy">
               </div>
               <div class="card__body">
                 <h3 class="card__title">UTC Women&rsquo;s Pickup Hockey</h3>
@@ -123,7 +188,7 @@
 
             <li class="card">
               <div class="card__media">
-                <img src="assets/leagues-utc-clinic.png" alt="Welcome to UTC Ice signage near the pro shop.">
+                <img src="assets/leagues-utc-clinic.webp" alt="San Diego women's hockey players of all levels gathered on the ice." width="933" height="622" loading="lazy">
               </div>
               <div class="card__body">
                 <h3 class="card__title">UTC Skills Clinic</h3>
@@ -140,7 +205,7 @@
         <span class="hobby__watermark" aria-hidden="true">San&nbsp;Diego Women&rsquo;s Hockey</span>
         <div class="container hobby__inner">
           <div class="hobby__media">
-            <img src="assets/hobby-team.png" alt="The San Diego women's hockey team gathered on the ice in festive jerseys for a group photo.">
+            <img src="assets/hobby-team.webp" alt="The San Diego women's hockey team gathered on the ice in festive jerseys for a group photo." width="933" height="622" loading="lazy">
           </div>
           <div class="hobby__content">
             <h2 class="hobby__title" id="hobby-title">Looking for a<br>new hobby?</h2>
@@ -273,7 +338,7 @@
     <footer class="site-footer">
       <div class="site-footer__inner">
         <a class="brand brand--footer" href="/" aria-label="San Diego Women's Ice Hockey home">
-          <img class="brand__logo" src="assets/logo.png" alt="">
+          <img class="brand__logo" src="assets/logo.webp" alt="" width="240" height="240">
           <span class="brand__text">
             <span class="brand__eyebrow">San Diego</span>
             <span class="brand__name">Women&rsquo;s Ice Hockey</span>

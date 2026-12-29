@@ -809,6 +809,49 @@ body.landing {
 .league-detail--alt .league-detail__contact { color: #fff; }
 .league-detail--alt .league-detail__contact:hover { color: var(--color-accent); }
 
+/* ============================================================
+   FAQ — pale band with slanted top (#faq). Lives on leagues.html
+   ============================================================ */
+.faq {
+  position: relative;
+  overflow: hidden;
+  margin-top: -1px;                 /* hide the seam with #utc */
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+  padding-block: calc(var(--space-9) + var(--space-7)) var(--space-9);
+}
+
+.faq::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: var(--color-primary);
+  clip-path: polygon(0 0, 100% 0, 100% 50%, 0 100%);
+}
+
+.faq__inner { position: relative; }
+.faq__title { font-size: var(--fs-xl); margin-bottom: var(--space-6); }
+
+.faq__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6) var(--space-8);
+}
+
+.faq__question {
+  font-size: var(--fs-base);
+  line-height: var(--lh-snug);
+  margin-bottom: var(--space-2);
+}
+.faq__item a { text-decoration: underline; }
+
+@media (max-width: 860px) {
+  .faq__grid { grid-template-columns: 1fr; }
+}
+
 /* ===================== CONTACT ===================== */
 .contact {
   background: var(--color-primary);
@@ -824,6 +867,7 @@ body.landing {
 }
 
 .contact__title {
+  font-size: var(--fs-2xl);   /* it's an h1; keep the h2 look */
   margin: 0 0 var(--space-6);
   color: #fff;
 }

@@ -3,14 +3,111 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Womens Leagues &mdash; San Diego Women's Ice Hockey</title>
-  <meta name="description" content="Join the San Diego women's ice hockey community. We're always looking for new players of all skill levels &mdash; no experience required.">
+  <title>Women's Hockey Leagues in Poway &amp; UTC | San Diego Women's Ice Hockey</title>
+  <meta name="description" content="Play women's hockey in San Diego: a 3-team Poway league with 3 seasons a year, and Thursday pickup at UTC Ice for $35. Ages 18+, no experience required.">
+  <link rel="canonical" href="https://sdwomenshockey.com/leagues.html">
+
+  <!-- Link previews (Instagram, iMessage, Facebook, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="San Diego Women's Ice Hockey">
+  <meta property="og:title" content="Women's Hockey Leagues in Poway &amp; UTC | San Diego Women's Ice Hockey">
+  <meta property="og:description" content="Play women's hockey in San Diego: a 3-team Poway league with 3 seasons a year, and Thursday pickup at UTC Ice for $35. Ages 18+, no experience required.">
+  <meta property="og:url" content="https://sdwomenshockey.com/leagues.html">
+  <meta property="og:image" content="https://sdwomenshockey.com/assets/social-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A goalie defending the net during a San Diego women's ice hockey game.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/landing.css">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Structured data: tells search engines who we are. Keep it matching the visible page. -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SportsOrganization",
+      "@id": "https://sdwomenshockey.com/#organization",
+      "name": "San Diego Women's Ice Hockey",
+      "alternateName": "San Diego Women's Hockey",
+      "url": "https://sdwomenshockey.com/",
+      "logo": "https://sdwomenshockey.com/android-chrome-512x512.png",
+      "image": "https://sdwomenshockey.com/assets/social-share.jpg",
+      "description": "A San Diego league for women of all skill levels to play, improve, and be part of the game.",
+      "sport": "Ice hockey",
+      "areaServed": {
+        "@type": "City",
+        "name": "San Diego"
+      },
+      "sameAs": [
+        "https://www.instagram.com/sdwomensicehockey/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sdwomenshockey.com/#website",
+      "url": "https://sdwomenshockey.com/",
+      "name": "San Diego Women's Ice Hockey",
+      "publisher": {
+        "@id": "https://sdwomenshockey.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sdwomenshockey.com/leagues.html#webpage",
+      "url": "https://sdwomenshockey.com/leagues.html",
+      "name": "Women's Hockey Leagues in Poway & UTC | San Diego Women's Ice Hockey",
+      "description": "Play women's hockey in San Diego: a 3-team Poway league with 3 seasons a year, and Thursday pickup at UTC Ice for $35. Ages 18+, no experience required.",
+      "isPartOf": {
+        "@id": "https://sdwomenshockey.com/#website"
+      },
+      "about": {
+        "@id": "https://sdwomenshockey.com/#organization"
+      }
+    },
+    {
+      "@type": "SportsOrganization",
+      "@id": "https://sdwomenshockey.com/leagues.html#poway",
+      "name": "Poway Women's League",
+      "url": "https://sdwomenshockey.com/leagues.html#poway",
+      "sport": "Ice hockey",
+      "description": "Women's ice hockey league in Poway with 3 teams and 3 seasons a year. All levels, ages 18 and up.",
+      "parentOrganization": {
+        "@id": "https://sdwomenshockey.com/#organization"
+      },
+      "location": {
+        "@type": "Place",
+        "name": "The Rinks - Poway Ice"
+      },
+      "subOrganization": [
+        {
+          "@type": "SportsTeam",
+          "name": "Trash Bandits",
+          "sport": "Ice hockey"
+        },
+        {
+          "@type": "SportsTeam",
+          "name": "Goalden Girls",
+          "sport": "Ice hockey"
+        },
+        {
+          "@type": "SportsTeam",
+          "name": "Sirens",
+          "sport": "Ice hockey"
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body class="landing">
   <a href="#main" class="skip-link">Skip to content</a>
@@ -20,7 +117,7 @@
     <header class="site-header">
       <div class="site-header__inner">
         <a class="brand" href="/" aria-label="San Diego Women's Ice Hockey home">
-          <img class="brand__logo" src="assets/logo.png" alt="">
+          <img class="brand__logo" src="assets/logo.webp" alt="" width="240" height="240">
           <span class="brand__text">
             <span class="brand__eyebrow">San Diego</span>
             <span class="brand__name">Women&rsquo;s Ice Hockey</span>
@@ -37,7 +134,7 @@
 
         <nav class="nav" id="primary-nav" aria-label="Primary">
           <ul class="nav__list">
-            <li><a class="nav__link" href="leagues.html">Womens Leagues</a></li>
+            <li><a class="nav__link" href="leagues.html">Women&rsquo;s Leagues</a></li>
             <li><a class="nav__link" href="index.html#learn">Learn to Play</a></li>
             <li><a class="nav__link" href="contact.html">Contact Us</a></li>
           </ul>
@@ -52,8 +149,8 @@
       <section class="league-hero" aria-labelledby="league-hero-title">
         <div class="container league-hero__inner">
           <div class="league-hero__media">
-            <img src="assets/league-hero.png"
-                 alt="The San Diego women's hockey team gathered on the ice for a group photo.">
+            <img src="assets/league-hero.webp"
+                 alt="The San Diego women's hockey team gathered on the ice for a group photo." width="1600" height="907" fetchpriority="high">
           </div>
           <div class="league-hero__content">
             <h1 class="league-hero__title" id="league-hero-title">Come Play<br>With Us</h1>
@@ -81,11 +178,11 @@
             <p>You play 2 weeks on and one week off, but are welcome to sub in for another team so you can still play every week.</p>
             <p>All levels and age ranges (18+). Requires USA hockey membership and HECC gear.</p>
 
-            <a href="#" class="btn btn--primary league-detail__cta">Join our Poway league!</a>
+            <a href="contact.html" class="btn btn--primary league-detail__cta">Join our Poway league!</a>
           </div>
 
           <div class="league-detail__media">
-            <img src="assets/poway-logo.png" alt="The Rinks &mdash; Poway Ice logo.">
+            <img src="assets/poway-logo.webp" alt="The Rinks &mdash; Poway Ice logo." width="920" height="846" loading="lazy">
           </div>
         </div>
       </section>
@@ -94,7 +191,7 @@
       <section class="league-detail league-detail--alt" id="utc" aria-labelledby="utc-title">
         <div class="container league-detail__inner">
           <div class="league-detail__media">
-            <img src="assets/utc-logo.png" alt="UTC Ice Sports Center logo.">
+            <img src="assets/utc-logo.webp" alt="UTC Ice Sports Center logo." width="684" height="579" loading="lazy">
           </div>
 
           <div class="league-detail__content">
@@ -104,13 +201,46 @@
             <p class="league-detail__subhead">Pick up hockey</p>
             <ul class="league-detail__list">
               <li>2 teams (light vs dark)</li>
-              <li>Thursday&rsquo;s at 9:20pm</li>
+              <li>Thursdays at 9:20pm</li>
               <li>$35 to play or $100 a month for unlimited games</li>
             </ul>
 
             <p>All levels and age ranges (18+). Requires USA hockey membership and HECC gear.</p>
 
-            <a href="#" class="btn btn--primary league-detail__cta">Join our Poway games</a>
+            <a href="contact.html" class="btn btn--primary league-detail__cta">Join our UTC games</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== FAQ (keep these answers in sync with the details above) ===== -->
+      <section class="faq" id="faq" aria-labelledby="faq-title">
+        <div class="container faq__inner">
+          <h2 class="faq__title" id="faq-title">Common Questions</h2>
+          <div class="faq__grid">
+            <div class="faq__item">
+              <h3 class="faq__question">Do I need experience to play women&rsquo;s hockey in San Diego?</h3>
+              <p>No. San Diego Women&rsquo;s Ice Hockey welcomes players of all skill levels, and no experience is required.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__question">Where do you play?</h3>
+              <p>We play at two rinks: the Poway Women&rsquo;s League is at The Rinks &ndash; Poway Ice, and women&rsquo;s pick up hockey and the skills clinic are at UTC Ice Sports Center.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__question">How does the Poway Women&rsquo;s League work?</h3>
+              <p>The league has 3 teams (Trash Bandits, Goalden Girls and Sirens) and runs 3 seasons a year. You play 2 weeks on and 1 week off, and you can sub for another team to play every week.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__question">When is women&rsquo;s pick up hockey at UTC, and how much does it cost?</h3>
+              <p>Pick up hockey is on Thursdays at 9:20pm. It costs $35 to play, or $100 a month for unlimited games.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__question">What do I need to play?</h3>
+              <p>You need to be 18 or older, with a USA Hockey membership and HECC gear.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__question">How do I join?</h3>
+              <p>Fill out the form on our <a href="contact.html">Contact Us</a> page and tell us whether you&rsquo;re interested in the Poway league, UTC pick up hockey, or learning to play.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -120,7 +250,7 @@
     <footer class="site-footer">
       <div class="site-footer__inner">
         <a class="brand brand--footer" href="/" aria-label="San Diego Women's Ice Hockey home">
-          <img class="brand__logo" src="assets/logo.png" alt="">
+          <img class="brand__logo" src="assets/logo.webp" alt="" width="240" height="240">
           <span class="brand__text">
             <span class="brand__eyebrow">San Diego</span>
             <span class="brand__name">Women&rsquo;s Ice Hockey</span>

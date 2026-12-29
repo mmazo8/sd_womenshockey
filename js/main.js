@@ -31,24 +31,24 @@
    GALLERY — photos + videos, grid build + lightbox
    ============================================================
    To add or remove media: edit the GALLERY_ITEMS list below.
-   - Put files in: assets/gallery/
+   - Put files in: assets/gallery/  (resize to ~1600px wide and save as .webp so the page stays fast)
    - Images: give "src". Videos: give "src" + "poster" (a thumbnail image).
    - "alt" is used for the thumbnail label and the lightbox caption.
    File type is detected from the extension (.mp4/.webm/.ogg/.mov = video).
 */
 const GALLERY_ITEMS = [
-  { src: 'assets/gallery/photo-1.JPG',  alt: "San Diego women's hockey players on the ice during a game." },
-  { src: 'assets/gallery/photo-2.JPG',  alt: 'A faceoff at center ice between two players.' },
-  { src: 'assets/gallery/photo-3.png',  alt: 'Teammates celebrating a goal together.' },
-  { src: 'assets/gallery/photo-11.JPG',   alt: 'Game highlight: a breakaway and shot on goal.', poster: 'assets/gallery/clip-1.jpg' },
-  { src: 'assets/gallery/photo-4.png',  alt: 'A goalie making a save in front of the net.' },
-  { src: 'assets/gallery/photo-5.png',  alt: 'A player carrying the puck up the ice.' },
-  { src: 'assets/gallery/photo-6.png',  alt: 'Players lined up on the bench during a game.' },
-  { src: 'assets/gallery/photo-12.JPG',   alt: 'Warmup drills before the game.', poster: 'assets/gallery/clip-2.jpg' },
-  { src: 'assets/gallery/photo-7.png',  alt: 'A skater taking a shot on goal.' },
-  { src: 'assets/gallery/photo-8.png',  alt: 'The team posing for a group photo on the ice.' },
-  { src: 'assets/gallery/photo-9.png',  alt: 'Two players battling for the puck along the boards.' },
-  { src: 'assets/gallery/photo-10.png', alt: 'Players warming up before a game.' },
+  { src: 'assets/gallery/photo-1.webp',  alt: 'A team in yellow jerseys posing for a photo on the ice.' },
+  { src: 'assets/gallery/photo-2.webp',  alt: 'Two teams in green and yellow jerseys posing together on the ice with a dog.' },
+  { src: 'assets/gallery/photo-3.webp',  alt: 'Two teams in green and blue jerseys posing together on the ice.' },
+  { src: 'assets/gallery/photo-11.webp',   alt: 'Teammates in green jerseys posing with their goalie.', poster: 'assets/gallery/clip-1.jpg' },
+  { src: 'assets/gallery/photo-4.webp',  alt: 'Players in green and blue jerseys gathered for a group photo.' },
+  { src: 'assets/gallery/photo-5.webp',  alt: 'Players skating up the ice during a game.' },
+  { src: 'assets/gallery/photo-6.webp',  alt: 'Two goalies hugging on the ice after a game.' },
+  { src: 'assets/gallery/photo-12.webp',   alt: 'Two teams in green and yellow jerseys together for a group photo.', poster: 'assets/gallery/clip-2.jpg' },
+  { src: 'assets/gallery/photo-7.webp',  alt: 'A goalie dropping to block the puck in front of the net.' },
+  { src: 'assets/gallery/photo-8.webp',  alt: 'The team posing for a group photo on the ice in festive jerseys.' },
+  { src: 'assets/gallery/photo-9.webp',  alt: 'Players battling for the puck along the boards as a referee looks on.' },
+  { src: 'assets/gallery/photo-10.webp', alt: 'Players from both teams bumping gloves on the ice after a game.' },
 ];
 
 (function () {
