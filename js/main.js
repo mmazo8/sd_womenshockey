@@ -15,6 +15,23 @@
   }
 })();
 
+/* Offers with a last day: <section data-until="2027-06-30"> disappears after it */
+(function () {
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  document.querySelectorAll('[data-until]').forEach((el) => { if (el.dataset.until < today) el.remove(); });
+
+  document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      btn.textContent = 'Copied';
+    } catch (err) {
+      btn.textContent = btn.dataset.copy;   // copying isn't allowed here
+    }
+    btn.setAttribute('aria-label', btn.textContent);
+    setTimeout(() => { btn.textContent = 'Copy'; btn.setAttribute('aria-label', 'Copy code ' + btn.dataset.copy); }, 2500);
+  }));
+})();
+
 /* Mobile navigation toggle */
 (function () {
   const toggle = document.querySelector('.nav-toggle');

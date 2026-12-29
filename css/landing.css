@@ -820,6 +820,39 @@ body.landing {
 }
 
 /* ============================================================
+   GEAR RENTAL — partner discount on the home page
+   ============================================================ */
+.gear { background: #07090d; color: #fff; padding-block: var(--space-8); overflow: hidden; }
+.gear__inner { display: grid; gap: var(--space-6); }
+.gear__media { position: relative; isolation: isolate; padding: var(--space-5) var(--space-6); text-align: center; }
+.gear__media::before { content: ""; position: absolute; inset: 0 1.6rem; z-index: -1; background: #fff; transform: skewX(-5deg); }
+.gear__media img { width: min(82%, 22rem); height: auto; margin-inline: auto; }
+.gear__title { color: var(--color-accent); font-size: clamp(3.2rem, 1.6rem + 4.6vw, 6rem); margin-bottom: var(--space-4); }
+.gear__text { font-size: var(--fs-lg); line-height: 1.4; max-width: 44ch; margin-bottom: var(--space-5); }
+.gear__code {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-5) 0.5rem;
+  padding: 0.4rem 0.6rem 0.4rem 1.3rem;
+  font-size: var(--fs-lg);
+}
+.gear__code::before { content: ""; position: absolute; inset: 0; z-index: -1; border: 3px solid #fff; transform: skewX(var(--slant)); }
+.gear__code strong { font-family: var(--font-heading); font-style: italic; font-weight: 900; font-stretch: 75%; font-size: 2.4rem; line-height: 1; padding-left: 0.3rem; vertical-align: -0.1em; }
+.gear__copy { min-width: 5.2rem; min-height: 2.9rem; border: 0; background: #fff; color: #07090d; font: 700 var(--fs-base) var(--font-body); cursor: pointer; transform: skewX(var(--slant)); }
+.gear__copy:hover { background: var(--color-accent); }
+.gear__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5) var(--space-6); padding-left: 0.35rem; margin-bottom: var(--space-5); }
+.gear__logo { width: 105px; height: auto; }
+.gear__terms { font-size: var(--fs-base); color: #c9d2de; margin: 0; }
+
+@media (min-width: 861px) {
+  .gear { padding-block: var(--space-9); }
+  .gear__inner { grid-template-columns: 1fr 1.25fr; gap: var(--space-8); align-items: center; }
+}
+
+/* ============================================================
    CALENDAR PAGE
    ============================================================ */
 .cal-head { background: var(--color-primary); padding-block: var(--space-7) calc(var(--space-7) + 5vw); }
