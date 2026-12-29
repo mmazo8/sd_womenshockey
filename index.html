@@ -87,8 +87,7 @@
         <a class="brand" href="/" aria-label="San Diego Women's Ice Hockey home">
           <img class="brand__logo" src="assets/logo.webp" alt="" width="240" height="240">
           <span class="brand__text">
-            <span class="brand__eyebrow">San Diego</span>
-            <span class="brand__name">Women&rsquo;s Ice Hockey</span>
+            <span class="brand__name">San Diego<br>Women&rsquo;s Ice Hockey</span>
           </span>
         </a>
 
@@ -102,9 +101,9 @@
 
         <nav class="nav" id="primary-nav" aria-label="Primary">
           <ul class="nav__list">
-            <li><a class="nav__link" href="leagues.html">Women&rsquo;s Leagues</a></li>
+            <li><a class="nav__link" href="/leagues">Women&rsquo;s Leagues</a></li>
             <li><a class="nav__link" href="#learn">Learn to Play</a></li>
-            <li><a class="nav__link" href="contact.html">Contact Us</a></li>
+            <li><a class="nav__link" href="/contact">Contact Us</a></li>
           </ul>
         </nav>
         <div class="nav-scrim" aria-hidden="true"></div>
@@ -116,13 +115,13 @@
       <!-- ===== HERO ===== -->
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero__media">
-          <img class="hero__img" src="assets/hero.webp"
-               alt="A goalie defending the net during a San Diego women's ice hockey game." width="1252" height="851" fetchpriority="high">
+          <div class="hero__photo"><img class="hero__img" src="assets/hero.webp"
+               alt="A goalie defending the net during a San Diego women's ice hockey game." width="1252" height="851" fetchpriority="high"></div>
           <div class="hero__content">
-            <h1 class="hero__title" id="hero-title">San Diego<br>Women&rsquo;s Hockey</h1>
+            <h1 class="hero__title" id="hero-title"><span class="hero__line"><span>San Diego</span></span> <span class="hero__line"><span>Women&rsquo;s Hockey</span></span></h1>
             <div class="hero__lead">
               <p class="hero__text">A San Diego league for women of all skill levels to play, improve, and be part of the game.</p>
-              <a href="contact.html" class="btn btn--accent">Join our league&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+              <a href="/contact" class="btn btn--accent">Join our league&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
             </div>
           </div>
         </div>
@@ -159,7 +158,6 @@
       <section class="leagues section section--alt" id="leagues" aria-labelledby="leagues-title">
         <div class="container">
           <div class="leagues__head">
-            <p class="eyebrow">Women&rsquo;s Leagues</p>
             <h2 id="leagues-title">Find your ice</h2>
           </div>
 
@@ -171,7 +169,7 @@
               <div class="card__body">
                 <h3 class="card__title">Poway Women&rsquo;s League</h3>
                 <p class="card__text">Join our women&rsquo;s hockey league at Poway. All skill levels are welcome!</p>
-                <a href="leagues.html#poway" class="btn btn--cta btn--block">Join the Poway League&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+                <a href="/leagues#poway" class="btn btn--cta btn--block">Join the Poway League&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
               </div>
             </li>
 
@@ -182,7 +180,7 @@
               <div class="card__body">
                 <h3 class="card__title">UTC Women&rsquo;s Pickup Hockey</h3>
                 <p class="card__text">Join us at the UTC ice rink for women&rsquo;s pick up hockey!</p>
-                <a href="leagues.html#utc" class="btn btn--cta btn--block">Join UTC pickup Hockey&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+                <a href="/leagues#utc" class="btn btn--cta btn--block">Join UTC pickup Hockey&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
               </div>
             </li>
 
@@ -193,7 +191,7 @@
               <div class="card__body">
                 <h3 class="card__title">UTC Skills Clinic</h3>
                 <p class="card__text">Join us at the UTC ice rink for a skills clinic of all levels!</p>
-                <a href="contact.html" class="btn btn--cta btn--block">Try our skills clinics&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+                <a href="/contact" class="btn btn--cta btn--block">Try our skills clinics&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
               </div>
             </li>
           </ul>
@@ -202,7 +200,7 @@
 
           <!-- ===== HOBBY CTA ===== -->
       <section class="hobby" id="learn" aria-labelledby="hobby-title">
-        <span class="hobby__watermark" aria-hidden="true">San&nbsp;Diego Women&rsquo;s Hockey</span>
+        <span class="watermark" data-watermark aria-hidden="true">San&nbsp;Diego Women&rsquo;s Hockey</span>
         <div class="container hobby__inner">
           <div class="hobby__media">
             <img src="assets/hobby-team.webp" alt="The San Diego women's hockey team gathered on the ice in festive jerseys for a group photo." width="933" height="622" loading="lazy">
@@ -210,7 +208,7 @@
           <div class="hobby__content">
             <h2 class="hobby__title" id="hobby-title">Looking for a<br>new hobby?</h2>
             <p class="hobby__text">We&rsquo;re always looking for new people to join our team to grow the women&rsquo;s hockey community in San Diego.</p>
-            <a href="contact.html" class="btn btn--accent">Join our league&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="/contact" class="btn btn--accent">Join our league&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
       </section>
@@ -226,7 +224,6 @@
       <section class="contact is-hidden" id="contact" aria-labelledby="contact-title">
         <div class="container contact__inner">
           <div class="contact__form-col">
-            <p class="eyebrow">Interested?</p>
             <h2 class="contact__title" id="contact-title">Fill out the form below to join!</h2>
 
             <form class="contact-form"
@@ -340,8 +337,7 @@
         <a class="brand brand--footer" href="/" aria-label="San Diego Women's Ice Hockey home">
           <img class="brand__logo" src="assets/logo.webp" alt="" width="240" height="240">
           <span class="brand__text">
-            <span class="brand__eyebrow">San Diego</span>
-            <span class="brand__name">Women&rsquo;s Ice Hockey</span>
+            <span class="brand__name">San Diego<br>Women&rsquo;s Ice Hockey</span>
           </span>
         </a>
  
@@ -372,6 +368,10 @@
     </footer>
   </div>
 
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/motion.js"></script>
 </body>
 </html>

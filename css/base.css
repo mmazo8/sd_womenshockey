@@ -67,6 +67,10 @@
 
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 
+/* Lenis smooth scroll (js/motion.js) replaces the native behavior */
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto; }
+
 body {
   font-family: var(--font-body);
   font-size: var(--fs-base);
@@ -110,14 +114,6 @@ h4 { font-size: var(--fs-lg); }
 p { max-width: 65ch; }
 p + p { margin-top: var(--space-4); }
 
-.eyebrow {
-  font-family: var(--font-heading);
-  text-transform: uppercase;
-  font-size: var(--fs-xs);
-  letter-spacing: 0.18em;
-  color: var(--color-tertiary);
-}
-
 /* ============================================================
    LAYOUT HELPERS
    ============================================================ */
@@ -155,6 +151,7 @@ p + p { margin-top: var(--space-4); }
   text-decoration: none;
 }
 .btn:hover { text-decoration: none; transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
 
 .btn--primary { background: var(--color-primary); color: #fff; }
 .btn--primary:hover { background: var(--color-quaternary); }
@@ -167,6 +164,7 @@ p + p { margin-top: var(--space-4); }
 .btn--secondary:hover { background: var(--color-secondary); }
 
 .btn--accent { background: var(--color-accent); color: var(--color-quaternary); }
+.btn--accent:hover { background: #fff; }
 
 /* Solid blue CTA with gold label (used on the leagues cards) */
 .btn--cta { background: var(--color-primary); color: #fff; }

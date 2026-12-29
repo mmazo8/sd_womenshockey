@@ -1,3 +1,20 @@
+/* Clean page addresses: /contact instead of /contact.html.
+   GitHub Pages serves both, so old .html links keep working. */
+(function () {
+  const live = /(^|\.)sdwomenshockey\.com$/.test(location.hostname);
+  if (live) {
+    const clean = location.pathname.replace(/(index)?\.html$/, '');
+    if (clean !== location.pathname) {
+      history.replaceState(history.state, '', clean + location.search + location.hash);
+    }
+  } else {
+    // Live Server and other previews only know the .html names
+    document.querySelectorAll('a[href^="/leagues"], a[href^="/contact"]').forEach((a) => {
+      a.setAttribute('href', a.getAttribute('href').replace(/^\/(leagues|contact)/, '/$1.html'));
+    });
+  }
+})();
+
 /* Mobile navigation toggle */
 (function () {
   const toggle = document.querySelector('.nav-toggle');
@@ -150,54 +167,65 @@ const GALLERY_ITEMS = [
   });
 })();
 
-/* Carousel auto-scroll */
+/* Carousel: slow endless scroll, plus arrow buttons */
 (function () {
   const track = document.querySelector('.gallery__track');
   if (!track) return;
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion) return;
+  // a second copy of the photos lets the strip loop without a jump
+  [...track.children].forEach((item) => {
+    const copy = item.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    track.appendChild(copy);
+  });
+  const loopWidth = () => track.scrollWidth / 2;
 
-  let paused = false;
   const SPEED = 0.5; // pixels per frame
+  let hovering = false;
+  let held = false;      // finger down, or an arrow was just pressed
+  let pos = 0;
+  let timer;
+
+  function hold(ms) {
+    held = true;
+    clearTimeout(timer);
+    if (ms) timer = setTimeout(() => { held = false; }, ms);
+  }
+
+  document.querySelectorAll('.gallery__arrow').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const dir = btn.dataset.dir === 'prev' ? -1 : 1;
+      const step = track.firstElementChild.offsetWidth;
+      hold(1500);
+      if (dir < 0 && track.scrollLeft < step) track.scrollLeft += loopWidth();
+      if (dir > 0 && track.scrollLeft >= loopWidth()) track.scrollLeft -= loopWidth();
+      track.scrollBy({ left: dir * step, behavior: 'smooth' });
+    })
+  );
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // pause on hover / focus so users can browse
+  ['mouseenter', 'focusin'].forEach((e) => track.addEventListener(e, () => { hovering = true; }));
+  ['mouseleave', 'focusout'].forEach((e) => track.addEventListener(e, () => { hovering = false; }));
+
+  // touch: pause while the finger is down, resume shortly after release
+  track.addEventListener('touchstart', () => hold(), { passive: true });
+  ['touchend', 'touchcancel'].forEach((e) =>
+    track.addEventListener(e, () => hold(1200), { passive: true })
+  );
 
   function tick() {
-    if (!paused) {
-      const maxScroll = track.scrollWidth - track.clientWidth;
-      if (track.scrollLeft >= maxScroll - 1) {
-        track.scrollTo({ left: 0, behavior: 'auto' }); // loop back to start
-      } else {
-        track.scrollLeft += SPEED;
-      }
+    if (!hovering && !held) {
+      if (Math.abs(track.scrollLeft - pos) > 1) pos = track.scrollLeft;
+      pos += SPEED;
+      if (pos >= loopWidth()) pos -= loopWidth();
+      track.scrollLeft = pos;
     }
     requestAnimationFrame(tick);
   }
-
-  // pause on hover / focus so users can browse
-  ['mouseenter', 'focusin'].forEach((e) =>
-    track.addEventListener(e, () => { paused = true; }, { passive: true })
-  );
-  ['mouseleave', 'focusout'].forEach((e) =>
-    track.addEventListener(e, () => { paused = false; }, { passive: true })
-  );
-
-  // touch: pause while the finger is down, resume shortly after release
-  let resumeTimer;
-  track.addEventListener('touchstart', () => {
-    clearTimeout(resumeTimer);
-    paused = true;
-  }, { passive: true });
-  ['touchend', 'touchcancel'].forEach((e) =>
-    track.addEventListener(e, () => {
-      clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(() => { paused = false; }, 1200);
-    }, { passive: true })
-  );
-
   requestAnimationFrame(tick);
 })();
-
-
 
 /* Footer year */
 (function () {
