@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#002f6c">
   <title>Contact Us | San Diego Women's Ice Hockey</title>
   <meta name="description" content="Ready to play women's hockey in San Diego? Send us a message or reach the Poway league and UTC pickup directors directly. All skill levels welcome.">
   <link rel="canonical" href="https://sdwomenshockey.com/contact">
@@ -21,6 +22,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400&amp;family=Archivo:ital,wdth,wght@1,62..125,900&amp;display=swap">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/landing.css">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -86,27 +88,25 @@
       <div class="site-header__inner">
         <a class="brand" href="/" aria-label="San Diego Women's Ice Hockey home">
           <img class="brand__logo" src="assets/logo.webp" alt="" width="240" height="240">
-          <span class="brand__text">
-            <span class="brand__name">San Diego<br>Women&rsquo;s Ice Hockey</span>
-          </span>
+          <span class="brand__name">San Diego<br>Women&rsquo;s Ice Hockey</span>
         </a>
-
-        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
-          <svg viewBox="0 0 19 7" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="square" aria-hidden="true">
-            <line x1="5" y1="0.5" x2="19" y2="0.5"/>
-            <line x1="0" y1="3.5" x2="19" y2="3.5"/>
-            <line x1="9" y1="6.5" x2="19" y2="6.5"/>
-          </svg>
-        </button>
 
         <nav class="nav" id="primary-nav" aria-label="Primary">
           <ul class="nav__list">
             <li><a class="nav__link" href="/leagues">Women&rsquo;s Leagues</a></li>
             <li><a class="nav__link" href="/#learn">Learn to Play</a></li>
-            <li><a class="nav__link" href="/contact">Contact Us</a></li>
+            <li><a class="nav__link" href="/contact" aria-current="page">Contact Us</a></li>
           </ul>
+          <a class="nav__social" href="https://www.instagram.com/sdwomensicehockey/" target="_blank" rel="noopener">Follow us on Instagram</a>
         </nav>
-        <div class="nav-scrim" aria-hidden="true"></div>
+
+        <!-- gold corner: join link on desktop, menu button on phones -->
+        <div class="site-header__corner">
+          <a class="site-header__join" href="/contact">Join<span class="site-header__join-more">&nbsp;our league</span></a>
+          <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -124,17 +124,17 @@
               <div class="contact-form__row">
                 <div class="field">
                   <label class="field__label" for="cf-first">First Name<span aria-hidden="true">*</span></label>
-                  <input class="field__input" type="text" id="cf-first" name="first_name" required>
+                  <input class="field__input" type="text" id="cf-first" autocomplete="given-name" name="first_name" required>
                 </div>
                 <div class="field">
                   <label class="field__label" for="cf-last">Last Name<span aria-hidden="true">*</span></label>
-                  <input class="field__input" type="text" id="cf-last" name="last_name" required>
+                  <input class="field__input" type="text" id="cf-last" autocomplete="family-name" name="last_name" required>
                 </div>
               </div>
 
               <div class="field">
                 <label class="field__label" for="cf-email">Email Address<span aria-hidden="true">*</span></label>
-                <input class="field__input" type="email" id="cf-email" name="email" required>
+                <input class="field__input" type="email" id="cf-email" autocomplete="email" name="email" required>
               </div>
 
               <div class="field">
@@ -146,6 +146,45 @@
                   <option value="Advanced">Advanced</option>
                 </select>
               </div>
+
+              <div class="field">
+                <label class="field__label" for="cf-years">How many years have you played hockey?<span aria-hidden="true">*</span></label>
+                <p class="field__hint" id="cf-years-hint">Enter 0 if you&rsquo;re brand new.</p>
+                <input class="field__input field__input--short" type="number" id="cf-years" name="years_played" min="0" max="80" step="any" inputmode="decimal" aria-describedby="cf-years-hint" required>
+              </div>
+
+              <fieldset class="field field--choices">
+                <legend class="field__label">Have you played varsity, AAA, or college hockey before?<span aria-hidden="true">*</span></legend>
+                <div class="choices">
+                  <label class="choice">
+                    <input type="radio" name="played_varsity_aaa_college" value="Yes" required>
+                    <span>Yes</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="played_varsity_aaa_college" value="No" required>
+                    <span>No</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="field field--choices" aria-describedby="cf-valkyries-hint">
+                <legend class="field__label">Are you interested in joining the Valkyries?<span aria-hidden="true">*</span></legend>
+                <p class="field__hint" id="cf-valkyries-hint">The Valkyries are an advanced D2 team, fully women, that plays coed on weekends.</p>
+                <div class="choices">
+                  <label class="choice">
+                    <input type="radio" name="interested_in_valkyries" value="Yes" required>
+                    <span>Yes</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="interested_in_valkyries" value="Maybe" required>
+                    <span>Maybe</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="interested_in_valkyries" value="No" required>
+                    <span>No</span>
+                  </label>
+                </div>
+              </fieldset>
 
               <fieldset class="field field--checkboxes">
                 <legend class="field__label">I&rsquo;m interested in<span aria-hidden="true">*</span></legend>
@@ -182,11 +221,11 @@
               <h3 class="contact__director-title">Poway Women&rsquo;s Director</h3>
               <p class="contact__person">
                 <span class="contact__person-name">Ashley Ajero</span>
-                <a href="mailto:ashleymajero@gmail.com">ashleymajero@gmail.com</a>
+                <a class="contact__email" href="mailto:ashleymajero@gmail.com">ashleymajero@gmail.com</a>
               </p>
               <p class="contact__person">
                 <span class="contact__person-name">Grace Kim</span>
-                <a href="mailto:gracelastnamekim@gmail.com">gracelastnamekim@gmail.com</a>
+                <a class="contact__email" href="mailto:gracelastnamekim@gmail.com">gracelastnamekim@gmail.com</a>
               </p>
             </div>
 
@@ -194,7 +233,7 @@
               <h3 class="contact__director-title">UTC Women&rsquo;s Hockey Director</h3>
               <p class="contact__person">
                 <span class="contact__person-name">Lisa Guinto</span>
-                <a href="mailto:txpaniolo@gmail.com">txpaniolo@gmail.com</a>
+                <a class="contact__email" href="mailto:txpaniolo@gmail.com">txpaniolo@gmail.com</a>
               </p>
             </div>
 
@@ -216,13 +255,13 @@
       <div class="site-footer__inner">
         <a class="brand brand--footer" href="/" aria-label="San Diego Women's Ice Hockey home">
           <img class="brand__logo" src="assets/logo.webp" alt="" width="240" height="240">
-          <span class="brand__text">
-            <span class="brand__name">San Diego<br>Women&rsquo;s Ice Hockey</span>
-          </span>
+          <span class="brand__name">San Diego<br>Women&rsquo;s Ice Hockey</span>
         </a>
-
-        <p class="site-footer__copy">&copy; <span id="year">2026</span> San Diego Women&rsquo;s Ice Hockey. All rights reserved.</p>
-
+        <ul class="site-footer__links">
+          <li><a href="/leagues">Women&rsquo;s Leagues</a></li>
+          <li><a href="/#learn">Learn to Play</a></li>
+          <li><a href="/contact">Contact Us</a></li>
+        </ul>
         <div class="site-footer__contact">
           <ul class="site-footer__social">
             <li>
@@ -244,6 +283,7 @@
             </li>
           </ul>
         </div>
+        <p class="site-footer__copy">&copy; <span id="year">2026</span> San Diego Women&rsquo;s Ice Hockey. All rights reserved.</p>
       </div>
     </footer>
   </div>

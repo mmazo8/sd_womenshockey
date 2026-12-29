@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#002f6c">
   <title>San Diego Women's Ice Hockey | Poway League &amp; UTC Pickup</title>
   <meta name="description" content="Women's ice hockey in San Diego for all skill levels. Join the Poway women's league, Thursday night pickup at UTC Ice, or a skills clinic. New players welcome.">
   <link rel="canonical" href="https://sdwomenshockey.com/">
@@ -21,6 +22,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400&amp;family=Archivo:ital,wdth,wght@1,62..125,900&amp;display=swap">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/landing.css">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -86,18 +88,8 @@
       <div class="site-header__inner">
         <a class="brand" href="/" aria-label="San Diego Women's Ice Hockey home">
           <img class="brand__logo" src="assets/logo.webp" alt="" width="240" height="240">
-          <span class="brand__text">
-            <span class="brand__name">San Diego<br>Women&rsquo;s Ice Hockey</span>
-          </span>
+          <span class="brand__name">San Diego<br>Women&rsquo;s Ice Hockey</span>
         </a>
-
-        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
-          <svg viewBox="0 0 19 7" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="square" aria-hidden="true">
-            <line x1="5" y1="0.5" x2="19" y2="0.5"/>
-            <line x1="0" y1="3.5" x2="19" y2="3.5"/>
-            <line x1="9" y1="6.5" x2="19" y2="6.5"/>
-          </svg>
-        </button>
 
         <nav class="nav" id="primary-nav" aria-label="Primary">
           <ul class="nav__list">
@@ -105,8 +97,16 @@
             <li><a class="nav__link" href="#learn">Learn to Play</a></li>
             <li><a class="nav__link" href="/contact">Contact Us</a></li>
           </ul>
+          <a class="nav__social" href="https://www.instagram.com/sdwomensicehockey/" target="_blank" rel="noopener">Follow us on Instagram</a>
         </nav>
-        <div class="nav-scrim" aria-hidden="true"></div>
+
+        <!-- gold corner: join link on desktop, menu button on phones -->
+        <div class="site-header__corner">
+          <a class="site-header__join" href="/contact">Join<span class="site-header__join-more">&nbsp;our league</span></a>
+          <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -114,104 +114,111 @@
     <main id="main">
       <!-- ===== HERO ===== -->
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero__media">
-          <div class="hero__photo"><img class="hero__img" src="assets/hero.webp"
-               alt="A goalie defending the net during a San Diego women's ice hockey game." width="1252" height="851" fetchpriority="high"></div>
-          <div class="hero__content">
-            <h1 class="hero__title" id="hero-title"><span class="hero__line"><span>San Diego</span></span> <span class="hero__line"><span>Women&rsquo;s Hockey</span></span></h1>
-            <div class="hero__lead">
-              <p class="hero__text">A San Diego league for women of all skill levels to play, improve, and be part of the game.</p>
-              <a href="/contact" class="btn btn--accent">Join our league&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
-            </div>
+        <div class="hero__photo">
+          <img class="hero__img" src="assets/hero.webp" alt="A goalie defending the net during a San Diego women's ice hockey game." width="1252" height="851" fetchpriority="high">
+        </div>
+        <div class="hero__content">
+          <h1 class="hero__title" id="hero-title"><span class="line"><span>San Diego</span></span> <span class="line"><span>Women&rsquo;s</span></span> <span class="line"><span>Hockey</span></span></h1>
+          <div class="hero__lead">
+            <p class="hero__text">A San Diego league for women of all skill levels to play, improve, and be part of the game.</p>
+            <a href="/contact" class="btn btn--accent">Join our league&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
       </section>
 
-      <!-- ===== CAROUSEL ===== -->
-      <section class="gallery" aria-label="Photos from our games">
-        <ul class="gallery__track" tabindex="0" aria-label="Scrollable photo gallery">
-          <li class="gallery__item"><img src="assets/gallery-1.webp" alt="Players from both teams bumping gloves on the ice after a game." width="876" height="584" loading="lazy"></li>
-          <li class="gallery__item"><img src="assets/gallery-2.webp" alt="Players battling for the puck along the boards as a referee looks on." width="876" height="584" loading="lazy"></li>
-          <li class="gallery__item"><img src="assets/gallery-3.webp" alt="Two goalies hugging on the ice after a game." width="1095" height="730" loading="lazy"></li>
-          <li class="gallery__item"><img src="assets/gallery-4.webp" alt="San Diego women's hockey players posing for a group photo on the ice in festive jerseys." width="933" height="622" loading="lazy"></li>
-          <li class="gallery__item"><img src="assets/gallery-5.webp" alt="A goalie dropping to block the puck in front of the net." width="1252" height="851" loading="lazy"></li>
+      <!-- ===== LEAGUE TILES ===== -->
+      <section class="tiles" id="leagues" aria-labelledby="leagues-title">
+        <h2 class="visually-hidden" id="leagues-title">Find your ice</h2>
+        <ul class="tiles__row">
+        <li class="tile">
+          <a class="tile__link" href="/leagues#poway">
+            <span class="tile__media"><img src="assets/leagues-poway.webp" alt="The Rinks &mdash; Poway Ice arena exterior." width="875" height="584" loading="lazy"></span>
+            <span class="tile__label">Poway League</span>
+            <span class="tile__text">Join our women&rsquo;s hockey league at Poway. All skill levels are welcome!</span>
+          </a>
+        </li>
+        <li class="tile">
+          <a class="tile__link" href="/leagues#utc">
+            <span class="tile__media"><img src="assets/leagues-utc-pickup.webp" alt="Welcome to UTC Ice signage at the rink entrance." width="875" height="584" loading="lazy"></span>
+            <span class="tile__label">UTC Pickup</span>
+            <span class="tile__text">Join us at the UTC ice rink for women&rsquo;s pick up hockey!</span>
+          </a>
+        </li>
+        <li class="tile">
+          <a class="tile__link" href="/contact">
+            <span class="tile__media"><img src="assets/gallery/photo-12.webp" alt="San Diego women's hockey players of all levels gathered on the ice." width="1600" height="1200" loading="lazy"></span>
+            <span class="tile__label">Skills Clinic</span>
+            <span class="tile__text">Join us at the UTC ice rink for a skills clinic of all levels!</span>
+          </a>
+        </li>
         </ul>
-
-        <div class="sticker"><span>All skill levels<br>welcome!</span></div>
-        <div class="gallery__controls">
-          <button type="button" class="gallery__arrow" data-dir="prev" aria-label="Scroll gallery left">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="20" y1="12" x2="4" y2="12"/>
-              <polyline points="10 6 4 12 10 18"/>
-            </svg>
-          </button>
-          <button type="button" class="gallery__arrow" data-dir="next" aria-label="Scroll gallery right">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="4" y1="12" x2="20" y2="12"/>
-              <polyline points="14 6 20 12 14 18"/>
-            </svg>
-          </button>
-        </div>
       </section>
 
-      <!-- ===== LEAGUES ===== -->
-      <section class="leagues section section--alt" id="leagues" aria-labelledby="leagues-title">
-        <div class="container">
-          <div class="leagues__head">
-            <h2 id="leagues-title">Find your ice</h2>
-          </div>
-
-          <ul class="leagues__grid">
-            <li class="card">
-              <div class="card__media">
-                <img src="assets/leagues-poway.webp" alt="The Rinks &mdash; Poway Ice arena exterior." width="875" height="584" loading="lazy">
-              </div>
-              <div class="card__body">
-                <h3 class="card__title">Poway Women&rsquo;s League</h3>
-                <p class="card__text">Join our women&rsquo;s hockey league at Poway. All skill levels are welcome!</p>
-                <a href="/leagues#poway" class="btn btn--cta btn--block">Join the Poway League&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
-              </div>
-            </li>
-
-            <li class="card">
-              <div class="card__media">
-                <img src="assets/leagues-utc-pickup.webp" alt="Welcome to UTC Ice signage at the rink entrance." width="875" height="584" loading="lazy">
-              </div>
-              <div class="card__body">
-                <h3 class="card__title">UTC Women&rsquo;s Pickup Hockey</h3>
-                <p class="card__text">Join us at the UTC ice rink for women&rsquo;s pick up hockey!</p>
-                <a href="/leagues#utc" class="btn btn--cta btn--block">Join UTC pickup Hockey&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
-              </div>
-            </li>
-
-            <li class="card">
-              <div class="card__media">
-                <img src="assets/leagues-utc-clinic.webp" alt="San Diego women's hockey players of all levels gathered on the ice." width="933" height="622" loading="lazy">
-              </div>
-              <div class="card__body">
-                <h3 class="card__title">UTC Skills Clinic</h3>
-                <p class="card__text">Join us at the UTC ice rink for a skills clinic of all levels!</p>
-                <a href="/contact" class="btn btn--cta btn--block">Try our skills clinics&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
-              </div>
-            </li>
+      <!-- ===== ON THE ICE — pinned scene: rink lines draw in while photos skate past ===== -->
+      <section class="ice" aria-label="About our league">
+        <div class="ice__stage">
+          <svg class="ice__rink" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+            <path class="ice__line ice__line--red" pathLength="1" d="M500 0V310"/>
+            <path class="ice__line ice__line--red" pathLength="1" d="M500 1000V690"/>
+            <circle class="ice__line" pathLength="1" cx="500" cy="500" r="190"/>
+          </svg>
+          <!-- decorative: every photo here is also in the gallery below -->
+          <ul class="ice__photos" aria-hidden="true">
+            <li class="ice__photo"><img src="assets/gallery/photo-2.webp" alt="" width="1600" height="1200" loading="lazy"></li>
+            <li class="ice__photo"><img src="assets/gallery/photo-5.webp" alt="" width="1200" height="1600" loading="lazy"></li>
+            <li class="ice__photo"><img src="assets/gallery-2.webp" alt="" width="876" height="584" loading="lazy"></li>
+            <li class="ice__photo"><img src="assets/gallery/photo-1.webp" alt="" width="1600" height="1200" loading="lazy"></li>
+            <li class="ice__photo"><img src="assets/gallery-3.webp" alt="" width="1095" height="730" loading="lazy"></li>
+            <li class="ice__photo"><img src="assets/gallery-1.webp" alt="" width="876" height="584" loading="lazy"></li>
+            <li class="ice__photo"><img src="assets/gallery/photo-3.webp" alt="" width="1600" height="842" loading="lazy"></li>
+            <li class="ice__photo"><img src="assets/gallery-4.webp" alt="" width="933" height="622" loading="lazy"></li>
           </ul>
+          <div class="ice__words">
+            <p class="ice__word">All skill levels welcome</p>
+            <p class="ice__word">3 teams. 3&nbsp;seasons a&nbsp;year.</p>
+            <p class="ice__word">No experience required</p>
+          </div>
         </div>
       </section>
 
-          <!-- ===== HOBBY CTA ===== -->
-      <section class="hobby" id="learn" aria-labelledby="hobby-title">
-        <span class="watermark" data-watermark aria-hidden="true">San&nbsp;Diego Women&rsquo;s Hockey</span>
-        <div class="container hobby__inner">
+      <!-- ===== TEAMS — cards stack on top of each other while scrolling ===== -->
+      <section class="teams" id="teams" aria-labelledby="teams-title">
+        <div class="container">
+          <h2 class="teams__title" id="teams-title">Meet the Poway teams</h2>
+          <ul class="teams__stack">
+          <li class="team team--bandits">
+            <h3 class="team__name">Trash Bandits</h3>
+            <div class="team__media"><img src="assets/gallery/photo-11.webp" alt="Trash Bandits players in green jerseys posing with their goalie." width="1024" height="768" loading="lazy"></div>
+          </li>
+          <li class="team team--goalden">
+            <h3 class="team__name">Goalden Girls</h3>
+            <div class="team__media"><img src="assets/gallery/photo-1.webp" alt="The Goalden Girls in yellow jerseys posing on the ice." width="1600" height="1200" loading="lazy"></div>
+          </li>
+          <li class="team team--sirens">
+            <h3 class="team__name">Sirens</h3>
+            <div class="team__media"><img src="assets/hero.webp" alt="Sirens players in blue jerseys defending their net." width="1252" height="851" loading="lazy"></div>
+          </li>
+          </ul>
+          <a href="/leagues#poway" class="btn btn--white">See how the league works&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </section>
+
+      <!-- ===== LEARN — pinned scene: team photo opens up to fill the screen ===== -->
+      <section class="hobby" aria-labelledby="hobby-title">
+        <span class="hobby__anchor" id="learn"></span>
+        <div class="hobby__stage">
+          <span class="watermark" data-watermark aria-hidden="true">San&nbsp;Diego Women&rsquo;s Hockey</span>
           <div class="hobby__media">
-            <img src="assets/hobby-team.webp" alt="The San Diego women's hockey team gathered on the ice in festive jerseys for a group photo." width="933" height="622" loading="lazy">
+            <img src="assets/team-wide.webp" alt="The San Diego women's hockey teams gathered on the ice for a group photo." width="2200" height="1246" loading="lazy">
           </div>
-          <div class="hobby__content">
-            <h2 class="hobby__title" id="hobby-title">Looking for a<br>new hobby?</h2>
+          <div class="container hobby__content">
+            <h2 class="hobby__title" id="hobby-title">Looking for a new hobby?</h2>
             <p class="hobby__text">We&rsquo;re always looking for new people to join our team to grow the women&rsquo;s hockey community in San Diego.</p>
             <a href="/contact" class="btn btn--accent">Join our league&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
       </section>
+
       <!-- ===== PHOTO & VIDEO GALLERY ===== -->
       <section class="photos" id="gallery" aria-labelledby="photos-title">
         <h2 class="visually-hidden" id="photos-title">Photo and video gallery</h2>
@@ -254,6 +261,45 @@
                   <option value="Advanced">Advanced</option>
                 </select>
               </div>
+
+              <div class="field">
+                <label class="field__label" for="cf-years">How many years have you played hockey?<span aria-hidden="true">*</span></label>
+                <p class="field__hint" id="cf-years-hint">Enter 0 if you&rsquo;re brand new.</p>
+                <input class="field__input field__input--short" type="number" id="cf-years" name="years_played" min="0" max="80" step="any" inputmode="decimal" aria-describedby="cf-years-hint" required>
+              </div>
+
+              <fieldset class="field field--choices">
+                <legend class="field__label">Have you played varsity, AAA, or college hockey before?<span aria-hidden="true">*</span></legend>
+                <div class="choices">
+                  <label class="choice">
+                    <input type="radio" name="played_varsity_aaa_college" value="Yes" required>
+                    <span>Yes</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="played_varsity_aaa_college" value="No" required>
+                    <span>No</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="field field--choices" aria-describedby="cf-valkyries-hint">
+                <legend class="field__label">Are you interested in joining the Valkyries?<span aria-hidden="true">*</span></legend>
+                <p class="field__hint" id="cf-valkyries-hint">The Valkyries are an advanced D2 team, fully women, that plays coed on weekends.</p>
+                <div class="choices">
+                  <label class="choice">
+                    <input type="radio" name="interested_in_valkyries" value="Yes" required>
+                    <span>Yes</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="interested_in_valkyries" value="Maybe" required>
+                    <span>Maybe</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="interested_in_valkyries" value="No" required>
+                    <span>No</span>
+                  </label>
+                </div>
+              </fieldset>
 
               <fieldset class="field field--checkboxes">
                 <legend class="field__label">I&rsquo;m interested in<span aria-hidden="true">*</span></legend>
@@ -318,7 +364,6 @@
         </div>
       </section>
     </main>
-
     <!-- ===== LIGHTBOX ===== -->
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media viewer" hidden>
       <button class="lightbox__close" type="button" aria-label="Close">&times;</button>
@@ -336,13 +381,13 @@
       <div class="site-footer__inner">
         <a class="brand brand--footer" href="/" aria-label="San Diego Women's Ice Hockey home">
           <img class="brand__logo" src="assets/logo.webp" alt="" width="240" height="240">
-          <span class="brand__text">
-            <span class="brand__name">San Diego<br>Women&rsquo;s Ice Hockey</span>
-          </span>
+          <span class="brand__name">San Diego<br>Women&rsquo;s Ice Hockey</span>
         </a>
- 
-        <p class="site-footer__copy">&copy; <span id="year">2026</span> San Diego Women&rsquo;s Ice Hockey. All rights reserved.</p>
- 
+        <ul class="site-footer__links">
+          <li><a href="/leagues">Women&rsquo;s Leagues</a></li>
+          <li><a href="/#learn">Learn to Play</a></li>
+          <li><a href="/contact">Contact Us</a></li>
+        </ul>
         <div class="site-footer__contact">
           <ul class="site-footer__social">
             <li>
@@ -364,6 +409,7 @@
             </li>
           </ul>
         </div>
+        <p class="site-footer__copy">&copy; <span id="year">2026</span> San Diego Women&rsquo;s Ice Hockey. All rights reserved.</p>
       </div>
     </footer>
   </div>

@@ -3,7 +3,6 @@
    Change a value here and it updates everywhere.
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo+Narrow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 
 :root {
   /* ---- Color palette ---- */
@@ -20,19 +19,21 @@
   --color-line:       #d7e0ee;  /* hairline borders           */
 
   /* ---- Typography ---- */
-  --font-heading: 'Archivo Black', system-ui, sans-serif;
+  /* Archivo, set heavy, italic and condensed (see .display below).
+     Loaded in each page's <head>. */
+  --font-heading: 'Archivo', 'Archivo Narrow', system-ui, sans-serif;
   --font-body:    'Archivo Narrow', system-ui, sans-serif;
 
   /* Fluid type scale (clamps from mobile → desktop) */
-  --fs-xs:   clamp(0.7rem, 0.67rem + 0.13vw, 0.78rem);
-  --fs-sm:   clamp(0.8rem, 0.77rem + 0.17vw, 0.9rem);
-  --fs-base: clamp(0.9rem, 0.86rem + 0.2vw, 1rem);
-  --fs-lg:   clamp(1.05rem, 0.95rem + 0.45vw, 1.25rem);
-  --fs-xl:   clamp(1.4rem, 1.15rem + 1vw, 1.95rem);
-  --fs-2xl:  clamp(1.8rem, 1.3rem + 2.1vw, 3rem);
-  --fs-3xl:  clamp(2.3rem, 1.6rem + 3.4vw, 4.5rem);
+  --fs-xs:   clamp(0.875rem, 0.85rem + 0.1vw, 0.95rem);
+  --fs-sm:   clamp(1rem, 0.97rem + 0.15vw, 1.1rem);
+  --fs-base: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);   /* never under 17px on phones */
+  --fs-lg:   clamp(1.15rem, 1.05rem + 0.45vw, 1.45rem);
+  --fs-xl:   clamp(1.6rem, 1.35rem + 1.1vw, 2.3rem);
+  --fs-2xl:  clamp(2.6rem, 1.7rem + 3.9vw, 5.5rem);
+  --fs-3xl:  clamp(3.4rem, 1.2rem + 9.4vw, 10rem);
 
-  --lh-tight: 1.05;
+  --lh-tight: 0.92;
   --lh-snug:  1.25;
   --lh-base:  1.6;
 
@@ -48,16 +49,21 @@
   --space-9:  6rem;
 
   /* ---- Layout ---- */
-  --header-h: 128px;         /* approx. site header height (logo + padding) */
-  --container-max: 1200px;   /* max content width            */
-  --gutter: clamp(1rem, 4vw, 2.5rem); /* page side padding   */
+  --header-h: 96px;          /* site header height */
+  --container-max: 1280px;   /* max content width            */
+  --gutter: clamp(1.25rem, 5vw, 4.5rem); /* page side padding   */
   --radius: 4px;
   --radius-lg: 10px;
 
   /* ---- Effects ---- */
   --shadow-sm: 0 1px 2px rgba(0, 47, 108, 0.08);
   --shadow-md: 0 6px 20px rgba(0, 47, 108, 0.12);
+  --slant: -12deg;           /* lean of buttons, labels and tags */
   --transition: 180ms ease;
+}
+
+@media (max-width: 860px) {
+  :root { --header-h: 68px; }
 }
 
 /* ============================================================
@@ -65,7 +71,7 @@
    ============================================================ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
 
 /* Lenis smooth scroll (js/motion.js) replaces the native behavior */
 html.lenis, html.lenis body { height: auto; }
@@ -99,11 +105,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
    TYPOGRAPHY
    ============================================================ */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
-  text-transform: uppercase;   /* Archivo Black, all caps */
-  line-height: var(--lh-tight);
-  letter-spacing: 0.01em;
   color: var(--color-quaternary);
+  text-wrap: balance;
+}
+
+/* The display style: heavy, italic, condensed, all caps */
+h1, h2, h3, h4, h5, h6, .display {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 75%;
+  word-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: var(--lh-tight);
 }
 
 h1 { font-size: var(--fs-3xl); }
@@ -135,42 +149,45 @@ p + p { margin-top: var(--space-4); }
    BUTTONS
    ============================================================ */
 .btn {
+  --btn-bg: var(--color-accent);
+  --btn-fg: var(--color-quaternary);
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
+  min-height: 3.25rem;       /* easy to tap */
+  padding: 0.7rem 1.9rem;
+  border: 0;
+  background: none;
+  color: var(--btn-fg);
   font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 80%;
   text-transform: uppercase;
-  font-size: var(--fs-sm);
-  letter-spacing: 0.04em;
-  padding: var(--space-3) var(--space-6);
-  border: 2px solid transparent;
-  border-radius: var(--radius);
+  font-size: var(--fs-base);
+  line-height: 1.1;
   cursor: pointer;
-  transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
   text-decoration: none;
+  transition: color var(--transition);
 }
-.btn:hover { text-decoration: none; transform: translateY(-2px); }
-.btn:active { transform: translateY(0); }
-
-.btn--primary { background: var(--color-primary); color: #fff; }
-.btn--primary:hover { background: var(--color-quaternary); }
-
-.btn--secondary {
-  background: transparent;
-  color: var(--color-primary);
-  border-color: var(--color-primary);
+/* the slanted shape, with a second color that sweeps across on hover */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: skewX(var(--slant));
+  background: linear-gradient(to right, var(--btn-hover, #fff) 50%, var(--btn-bg) 50%) 100% 0 / 201% 100%;
+  transition: background-position 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.btn--secondary:hover { background: var(--color-secondary); }
+.btn:hover { text-decoration: none; }
+.btn:hover::before { background-position: 0 0; }
 
-.btn--accent { background: var(--color-accent); color: var(--color-quaternary); }
-.btn--accent:hover { background: #fff; }
-
-/* Solid blue CTA with gold label (used on the leagues cards) */
-.btn--cta { background: var(--color-primary); color: #fff; }
-.btn--cta:hover { background: var(--color-quaternary); color: #fff; }
-.btn--block { display: flex; width: 100%; }
-.btn--cta { font-size: var(--fs-xs); padding-inline: var(--space-4); }
+.btn--primary { --btn-bg: var(--color-primary); --btn-fg: #fff; --btn-hover: var(--color-quaternary); }
+.btn--white { --btn-bg: #fff; --btn-hover: var(--color-accent); }
+.btn--secondary { --btn-bg: var(--color-secondary); }
 
 /* Arrow that nudges right on hover */
 .btn__arrow { transition: transform var(--transition); }

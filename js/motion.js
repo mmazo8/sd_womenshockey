@@ -9,7 +9,7 @@
         width, and the lines together fill the section's height ---- */
 (function () {
   const LINES = ['San Diego', 'Women’s', 'Hockey'];
-  const CAP = 0.69;        // cap height of Archivo Black, in em
+  const CAP = 0.69;        // cap height of the heading font, in em
   const marks = document.querySelectorAll('[data-watermark]');
 
   function build(el) {
@@ -50,7 +50,7 @@
   });
   // measure again once the heading font has loaded
   if (document.fonts) {
-    document.fonts.load('20px "Archivo Black"').then(() => marks.forEach(build));
+    document.fonts.load('italic 900 20px Archivo').then(() => marks.forEach(build));
   }
 })();
 
@@ -59,56 +59,139 @@
   if (!window.gsap || !window.ScrollTrigger) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   gsap.registerPlugin(ScrollTrigger);
+  // phones resize the page when the address bar hides; don't jump when they do
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  // switches on the pinned layouts in landing.css
+  document.documentElement.classList.add('has-motion');
 
   if (window.Lenis) {
-    const lenis = new Lenis({ anchors: true });
+    const headerH = () => document.querySelector('.site-header').offsetHeight;
+    const lenis = new Lenis();   // touch screens keep their own native scrolling
     window.lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
-    // the mobile menu and photo viewer lock the page with overflow: hidden
+    // the phone menu and photo viewer lock the page with overflow: hidden
     new MutationObserver(() => {
       if (document.body.style.overflow === 'hidden') lenis.stop();
       else lenis.start();
     }).observe(document.body, { attributes: true, attributeFilter: ['style'] });
+    // links to a section on this page
+    document.querySelectorAll('a[href*="#"]').forEach((a) => a.addEventListener('click', (e) => {
+      const url = new URL(a.href);
+      const target = url.hash.length > 1 && document.getElementById(url.hash.slice(1));
+      if (url.pathname !== location.pathname || !target || a.classList.contains('skip-link')) return;
+      e.preventDefault();
+      history.pushState(null, '', url.hash);
+      const pinned = target.classList.contains('hobby__anchor');
+      requestAnimationFrame(() => {
+        lenis.start();
+        lenis.scrollTo(target, { offset: pinned ? 0 : -headerH(), duration: 1.4 });
+      });
+    }));
   }
 
+  const has = (sel) => document.querySelector(sel);
   const $ = (sel) => gsap.utils.toArray(sel).filter((el) => el.getClientRects().length);
+  const mm = gsap.matchMedia();
 
-  // Fade/slide elements in as they enter the screen
+  // Slide elements in as they enter the screen.
+  // Only opacity is used to hide them, so the Tab key still reaches everything.
   function reveal(sel, from, stagger) {
     const els = $(sel);
     if (!els.length) return;
-    gsap.set(els, Object.assign({ autoAlpha: 0 }, from));
+    gsap.set(els, Object.assign({ opacity: 0 }, from));
     ScrollTrigger.batch(els, {
-      start: 'top 88%',
+      start: 'top 90%',
       once: true,
       onEnter: (batch) => gsap.to(batch, {
-        autoAlpha: 1, x: 0, y: 0, scale: 1, rotation: 0,
-        duration: 0.9, ease: 'power3.out', stagger: stagger || 0.12,
-        clearProps: 'transform,opacity,visibility',
+        opacity: 1, x: 0, y: 0, scale: 1, rotation: 0,
+        duration: 0.9, ease: 'power3.out', stagger: stagger || 0.1,
+        clearProps: 'transform,opacity',
       }),
     });
   }
 
-  /* Hero: headline rises line by line, photo settles, then drifts on scroll */
-  if (document.querySelector('.hero')) {
+  /* Hero: headline skates in line by line, photo wipes open, then drifts */
+  if (has('.hero')) {
     gsap.timeline({ defaults: { ease: 'power4.out' } })
-      .from('.hero__img', { scale: 1.15, duration: 1.8 }, 0)
-      .from('.hero__line > span', { yPercent: 110, duration: 1.1, stagger: 0.12 }, 0.1)
-      .from('.hero__lead', { autoAlpha: 0, x: -40, duration: 0.9 }, 0.6);
+      .from('.hero__photo', { clipPath: 'polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)', duration: 1.2, ease: 'power4.inOut', clearProps: 'clipPath' }, 0)
+      .from('.hero__img', { scale: 1.25, duration: 1.8 }, 0.1)
+      .from('.hero__title .line > span', { yPercent: 115, duration: 1, stagger: 0.1 }, 0.25)
+      .from('.hero__lead', { autoAlpha: 0, x: -40, duration: 0.8 }, 0.75);
     gsap.to('.hero__img', {
-      yPercent: 14, ease: 'none',
+      yPercent: 12, ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
     });
-    gsap.from('.gallery', {
-      x: 160, ease: 'none',
-      scrollTrigger: { trigger: '.gallery', start: 'top bottom', end: 'top 45%', scrub: 0.6 },
+  }
+
+  /* On the ice: rink lines draw in, words change at center ice, photos pass */
+  if (has('.ice')) {
+    const words = gsap.utils.toArray('.ice__word');
+    const photos = gsap.utils.toArray('.ice__photo');
+    gsap.set(words, { xPercent: -50, yPercent: -50 });
+
+    const scene = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '.ice', start: 'top top', end: 'bottom bottom', scrub: 0.5 },
     });
-    gsap.from('.sticker', {
-      scale: 0, rotation: -14, duration: 0.8, ease: 'back.out(2)', clearProps: 'transform',
-      scrollTrigger: { trigger: '.sticker', start: 'top 92%', once: true },
+    words.forEach((word, i) => {
+      if (i) scene.fromTo(word, { autoAlpha: 0, y: 90 }, { autoAlpha: 1, y: 0, duration: 0.5 }, i * 2 - 0.1);
+      if (i < words.length - 1) scene.to(word, { autoAlpha: 0, y: -90, duration: 0.5 }, i * 2 + 1.4);
     });
+    scene.to({}, { duration: 0.8 });
+
+    gsap.from('.ice__line', {
+      strokeDashoffset: 1, ease: 'none', stagger: 0.15,
+      scrollTrigger: { trigger: '.ice', start: 'top 70%', end: 'top top', scrub: 0.5 },
+    });
+
+    // desktop: photos float up at different speeds
+    mm.add('(min-width: 861px)', () => {
+      const starts = [0, 0.09, 0.2, 0.27, 0.4, 0.47, 0.56, 0.64];
+      const span = [0.42, 0.34, 0.46, 0.38, 0.44, 0.34, 0.44, 0.36];
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: '.ice', start: 'top 60%', end: 'bottom bottom', scrub: 0.5, invalidateOnRefresh: true },
+      });
+      photos.forEach((p, i) => tl.fromTo(p,
+        { y: () => window.innerHeight * 1.05 },
+        { y: () => -p.offsetHeight - 20, duration: span[i] }, starts[i]));
+    });
+    // phones: top row slides left, bottom row slides right
+    mm.add('(max-width: 860px)', () => {
+      photos.forEach((p, i) => {
+        const lane = Math.floor(i / 2);
+        const step = window.innerWidth * 0.5;
+        const from = i % 2 ? (lane - 3) * step + window.innerWidth * 0.3 : lane * step + window.innerWidth * 0.2;
+        gsap.fromTo(p, { x: from }, {
+          x: from + (i % 2 ? 1 : -1) * step * 2, ease: 'none',
+          scrollTrigger: { trigger: '.ice', start: 'top bottom', end: 'bottom top', scrub: 0.4 },
+        });
+      });
+    });
+  }
+
+  /* Teams: a covered card sinks back as the next one slides over it */
+  const teams = gsap.utils.toArray('.team');
+  teams.slice(0, -1).forEach((card, i) => {
+    gsap.to(card, {
+      scale: 0.93 + i * 0.03, transformOrigin: 'center top', ease: 'none',
+      scrollTrigger: { trigger: teams[i + 1], start: 'top bottom', end: 'top 15%', scrub: true },
+    });
+  });
+
+  /* Learn: the photo opens from the middle until it fills the screen */
+  if (has('.hobby')) {
+    gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '.hobby', start: 'top 60%', end: 'bottom bottom', scrub: 0.4 },
+    })
+      .fromTo('.hobby__media', { clipPath: 'polygon(28% 30%, 78% 30%, 72% 70%, 22% 70%)' },
+        { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', duration: 1, ease: 'power1.inOut' }, 0)
+      .fromTo('.hobby__media img', { scale: 1.3 }, { scale: 1, duration: 1.1 }, 0)
+      .fromTo('.hobby__media', { '--shade': 0 }, { '--shade': 1, duration: 0.3 }, 0.75)
+      .fromTo('.hobby__content > *', { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.25, stagger: 0.05 }, 0.8);
   }
 
   /* Background lettering slides in from alternating sides and locks into place */
@@ -118,22 +201,23 @@
       if (anim) { anim.scrollTrigger.kill(); anim.kill(); }
       anim = gsap.from(mark.children, {
         xPercent: (i) => (i % 2 ? 45 : -45), ease: 'none', stagger: 0.06,
-        scrollTrigger: { trigger: mark, start: 'top bottom', end: 'top 35%', scrub: 0.8 },
+        scrollTrigger: { trigger: mark.parentElement.closest('section'), start: 'top bottom', end: 'top 30%', scrub: 0.6 },
       });
     }
     if (mark.classList.contains('is-fitted')) slide();
     mark.addEventListener('watermark:built', slide);
   });
 
-  reveal('.leagues__head h2, .faq__title', { x: -60 });
-  reveal('.card', { y: 80 }, 0.15);
-  reveal('.hobby__media, .league-hero__media', { x: -80 });
-  reveal('.hobby__content > *, .league-hero__content > *, .league-detail__content > *', { y: 36 }, 0.08);
+  reveal('.tile__label', { y: 50, scale: 0.8 }, 0.12);
+  reveal('.teams__title, .faq__title, .league-detail__title', { x: -70 });
+  reveal('.league-detail__content > :not(.league-detail__title):not(.facts), .fact', { y: 36 }, 0.07);
   reveal('.league-detail__media img', { scale: 0.7, rotation: -10 });
-  reveal('.photos__item', { y: 60, scale: 0.94 }, 0.07);
-  reveal('.faq__item', { y: 40 }, 0.08);
-  reveal('.contact__title, .contact-form > *', { y: 24 }, 0.05);
-  reveal('.contact__director-group, .contact__instagram', { x: 50 }, 0.12);
+  reveal('.photos__item', { y: 60 }, 0.06);
+  reveal('.faq__item', { y: 30 }, 0.06);
+  reveal('.contact__title', { x: -70 });
+  reveal('.contact__directors', { x: 50 });
 
+  // open/close of a question, or late images, change the page height
+  document.querySelectorAll('details').forEach((d) => d.addEventListener('toggle', () => ScrollTrigger.refresh()));
   window.addEventListener('load', () => ScrollTrigger.refresh());
 })();

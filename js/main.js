@@ -19,12 +19,10 @@
 (function () {
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.querySelector('.nav');
-  const scrim = document.querySelector('.nav-scrim');
   if (!toggle || !nav) return;
 
   function setOpen(open) {
     nav.dataset.open = open;
-    if (scrim) scrim.dataset.open = open;
     toggle.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
   }
@@ -33,14 +31,15 @@
     setOpen(nav.dataset.open !== 'true');
   });
 
-  if (scrim) scrim.addEventListener('click', () => setOpen(false));
+  // the full-screen menu only exists on phones
+  window.matchMedia('(min-width: 861px)').addEventListener('change', () => setOpen(false));
 
   // Close on link click or Escape
   nav.querySelectorAll('.nav__link').forEach((link) =>
     link.addEventListener('click', () => setOpen(false))
   );
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') setOpen(false);
+    if (e.key === 'Escape' && nav.dataset.open === 'true') { setOpen(false); toggle.focus(); }
   });
 })();
 
@@ -165,66 +164,6 @@ const GALLERY_ITEMS = [
     else if (e.key === 'ArrowLeft') show(current - 1);
     else if (e.key === 'ArrowRight') show(current + 1);
   });
-})();
-
-/* Carousel: slow endless scroll, plus arrow buttons */
-(function () {
-  const track = document.querySelector('.gallery__track');
-  if (!track) return;
-
-  // a second copy of the photos lets the strip loop without a jump
-  [...track.children].forEach((item) => {
-    const copy = item.cloneNode(true);
-    copy.setAttribute('aria-hidden', 'true');
-    track.appendChild(copy);
-  });
-  const loopWidth = () => track.scrollWidth / 2;
-
-  const SPEED = 0.5; // pixels per frame
-  let hovering = false;
-  let held = false;      // finger down, or an arrow was just pressed
-  let pos = 0;
-  let timer;
-
-  function hold(ms) {
-    held = true;
-    clearTimeout(timer);
-    if (ms) timer = setTimeout(() => { held = false; }, ms);
-  }
-
-  document.querySelectorAll('.gallery__arrow').forEach((btn) =>
-    btn.addEventListener('click', () => {
-      const dir = btn.dataset.dir === 'prev' ? -1 : 1;
-      const step = track.firstElementChild.offsetWidth;
-      hold(1500);
-      if (dir < 0 && track.scrollLeft < step) track.scrollLeft += loopWidth();
-      if (dir > 0 && track.scrollLeft >= loopWidth()) track.scrollLeft -= loopWidth();
-      track.scrollBy({ left: dir * step, behavior: 'smooth' });
-    })
-  );
-
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  // pause on hover / focus so users can browse
-  ['mouseenter', 'focusin'].forEach((e) => track.addEventListener(e, () => { hovering = true; }));
-  ['mouseleave', 'focusout'].forEach((e) => track.addEventListener(e, () => { hovering = false; }));
-
-  // touch: pause while the finger is down, resume shortly after release
-  track.addEventListener('touchstart', () => hold(), { passive: true });
-  ['touchend', 'touchcancel'].forEach((e) =>
-    track.addEventListener(e, () => hold(1200), { passive: true })
-  );
-
-  function tick() {
-    if (!hovering && !held) {
-      if (Math.abs(track.scrollLeft - pos) > 1) pos = track.scrollLeft;
-      pos += SPEED;
-      if (pos >= loopWidth()) pos -= loopWidth();
-      track.scrollLeft = pos;
-    }
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
 })();
 
 /* Footer year */
