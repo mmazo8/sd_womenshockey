@@ -1,0 +1,6 @@
+# Staging copy on Cloudflare Pages only: keep it out of search results.
+# The live site is on GitHub Pages, which ignores this file.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
