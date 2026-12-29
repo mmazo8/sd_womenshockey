@@ -1,14 +1,14 @@
 /* ============================================================
-   CALENDAR — draws js/events.js as a month grid and a list.
+   CALENDAR — draws the events sheet (see js/events.js) as a month grid and a list.
    Used in full on calendar.html, and as "Coming up" on the home page.
    Dates are plain San Diego dates, so they never shift by time zone.
    ============================================================ */
-(function () {
+(async function () {
   const TYPES = {
     poway:     { name: 'Poway League',   empty: 'No Poway League dates are posted yet.' },
     pickup:    { name: 'UTC Pickup',     empty: 'No pickup dates this month.' },
     clinic:    { name: 'Skills Clinic',  empty: 'No skills clinic dates are posted yet.' },
-    valkyries: { name: 'Valkyries',      empty: 'No Valkyries dates are posted yet.' },
+    valkyries: { name: 'Valkyries',      empty: 'The Valkyries season starts in late January at Poway: 15 games in 15 weeks, on weekends. Exact dates are coming.' },
     community: { name: 'Women’s Hockey', empty: 'No other women’s hockey events this month.' },
   };
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -25,10 +25,84 @@
     return (h % 12 || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (h < 12 ? 'am' : 'pm');
   };
 
+  /* ---- the Google Sheet ---- */
+  function parseCsv(text) {
+    const rows = [[]];
+    let cell = '', quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (quoted) {
+        if (c !== '"') cell += c;
+        else if (text[i + 1] === '"') { cell += '"'; i++; }
+        else quoted = false;
+      } else if (c === '"') quoted = true;
+      else if (c === ',') { rows[rows.length - 1].push(cell); cell = ''; }
+      else if (c === '\n') { rows[rows.length - 1].push(cell); cell = ''; rows.push([]); }
+      else if (c !== '\r') cell += c;
+    }
+    rows[rows.length - 1].push(cell);
+    return rows;
+  }
+  /* "Jan 7, 2027", "1/7/2027" or "2027-01-07" to "2027-01-07"; '' if it isn't a date */
+  function readDate(s) {
+    s = (s || '').trim();
+    let y, m, d, x;
+    if ((x = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) [, y, m, d] = x;
+    else if ((x = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/))) [, m, d, y] = x;
+    else if ((x = s.match(/^([a-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})/i))) {
+      [, m, d, y] = x;
+      m = MONTHS.findIndex((n) => n.slice(0, 3).toLowerCase() === m.toLowerCase()) + 1;
+    }
+    if (!(m >= 1 && m <= 12 && d >= 1 && d <= 31)) return '';
+    return y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+  }
+  /* "9:20 PM", "9pm" or "21:20" to "21:20"; '' if it isn't a time */
+  function readTime(s) {
+    const x = (s || '').trim().match(/^(\d{1,2})(?::(\d{2}))?(?::\d{2})?\s*([ap])?\.?m?\.?$/i);
+    if (!x || (!x[2] && !x[3])) return '';
+    let h = Number(x[1]);
+    if (x[3]) h = (h % 12) + (x[3].toLowerCase() === 'p' ? 12 : 0);
+    return h > 23 ? '' : String(h).padStart(2, '0') + ':' + (x[2] || '00');
+  }
+  async function readSheet() {
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 6000);
+    try {
+      const res = await fetch('https://docs.google.com/spreadsheets/d/' + EVENTS_SHEET + '/gviz/tq?tqx=out:csv&headers=1&sheet=Events', { signal: stop.signal });
+      const [head, ...rows] = parseCsv(await res.text());
+      const at = (name) => head.findIndex((h) => h.trim().toLowerCase() === name);
+      if (!res.ok || at('calendar') < 0 || at('event') < 0 || at('date') < 0) throw new Error('not the events sheet');
+      const plain = (s) => s.trim().toLowerCase().replace(/’/g, "'");
+      return rows.map((r) => {
+        const get = (name) => (r[at(name)] || '').trim();
+        const link = get('link');
+        return {
+          type: Object.keys(TYPES).find((k) => plain(TYPES[k].name) === plain(get('calendar'))),
+          title: get('event'),
+          date: readDate(get('date')),
+          time: readTime(get('start time')),
+          repeat: /week/i.test(get('repeats')) ? 'weekly' : '',
+          until: readDate(get('repeat until')),
+          skip: get('dates off').split(/[;\n]/).map(readDate).filter(Boolean),
+          end: readDate(get('last day')),
+          place: get('place'),
+          note: get('note'),
+          link: /^https?:\/\//i.test(link) ? link : '',
+        };
+      }).filter((e) => e.type && e.title && e.date);
+    } catch (err) {
+      console.info('Events sheet not available, using the backup list.');
+      return EVENTS;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  const events = await readSheet();
+
   /* every event that touches the days from..to; weekly ones are repeated */
   function between(from, to, type) {
     const out = [];
-    EVENTS.forEach((e) => {
+    events.forEach((e) => {
       if (!TYPES[e.type] || (type && type !== 'all' && e.type !== type)) return;
       if (e.repeat === 'weekly') {
         let day = e.date;

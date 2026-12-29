@@ -1,6 +1,16 @@
 /* ============================================================
-   EVENTS — edit this list to change the calendar.
+   EVENTS
    ============================================================
+   The calendar reads the Google Sheet below, so edit events there:
+   https://docs.google.com/spreadsheets/d/1BBaqKdu8yWLBfPvoFZL_DKzqxyT3NmYxRgdq_4s3PKA/edit
+   The sheet must be shared as "Anyone with the link: Viewer".
+
+   The EVENTS list further down is only a backup. Visitors see it when
+   the sheet can't be reached.
+   ============================================================ */
+const EVENTS_SHEET = '1BBaqKdu8yWLBfPvoFZL_DKzqxyT3NmYxRgdq_4s3PKA';
+
+/* ---- Backup list ----
    Copy a block, change the details, save. Order doesn't matter.
 
    type:   'poway' | 'pickup' | 'clinic' | 'valkyries' | 'community'

@@ -56,12 +56,15 @@ const GALLERY_ITEMS = [
   { src: 'assets/gallery/photo-1.webp',  alt: 'A team in yellow jerseys posing for a photo on the ice.' },
   { src: 'assets/gallery/photo-2.webp',  alt: 'Two teams in green and yellow jerseys posing together on the ice with a dog.' },
   { src: 'assets/gallery/photo-3.webp',  alt: 'Two teams in green and blue jerseys posing together on the ice.' },
+  { src: 'assets/gallery/photo-14.webp', alt: 'Goalden Girls players in chef, hot dog, shark and banana costumes goofing around on the ice at Poway.', tall: true },
   { src: 'assets/gallery/photo-11.webp',   alt: 'Teammates in green jerseys posing with their goalie.', poster: 'assets/gallery/clip-1.jpg' },
   { src: 'assets/gallery/photo-4.webp',  alt: 'Players in green and blue jerseys gathered for a group photo.' },
-  { src: 'assets/gallery/photo-5.webp',  alt: 'Players skating up the ice during a game.' },
+  { src: 'assets/gallery/photo-5.webp',  alt: 'Players skating up the ice during a game.', tall: true },
+  { src: 'assets/gallery/photo-15.webp', alt: 'Teammates smiling around a long table at dinner.' },
   { src: 'assets/gallery/photo-6.webp',  alt: 'Two goalies hugging on the ice after a game.' },
   { src: 'assets/gallery/photo-12.webp',   alt: 'Two teams in green and yellow jerseys together for a group photo.', poster: 'assets/gallery/clip-2.jpg' },
   { src: 'assets/gallery/photo-7.webp',  alt: 'A goalie dropping to block the puck in front of the net.' },
+  { src: 'assets/gallery/photo-13.webp', alt: 'Players in costume, including a banana, a witch and a ghost, posing at the UTC ice rink.', tall: true },
   { src: 'assets/gallery/photo-8.webp',  alt: 'The team posing for a group photo on the ice in festive jerseys.' },
   { src: 'assets/gallery/photo-9.webp',  alt: 'Players battling for the puck along the boards as a referee looks on.' },
   { src: 'assets/gallery/photo-10.webp', alt: 'Players from both teams bumping gloves on the ice after a game.' },
@@ -85,7 +88,7 @@ const GALLERY_ITEMS = [
   // ---- Build the grid from GALLERY_ITEMS ----
   GALLERY_ITEMS.forEach((item, i) => {
     const li = document.createElement('li');
-    li.className = 'photos__item';
+    li.className = item.tall ? 'photos__item photos__item--tall' : 'photos__item';
 
     const btn = document.createElement('button');
     btn.type = 'button';
