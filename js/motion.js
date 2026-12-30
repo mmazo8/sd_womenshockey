@@ -146,6 +146,12 @@
       scrollTrigger: { trigger: '.ice', start: 'top 70%', end: 'top top', scrub: 0.5 },
     });
 
+    // the camera settles onto center ice, then keeps drifting in
+    gsap.fromTo('.ice__surface', { scale: 1.18 }, {
+      scale: 1, ease: 'none',
+      scrollTrigger: { trigger: '.ice', start: 'top bottom', end: 'bottom bottom', scrub: 0.5 },
+    });
+
     // desktop: photos float up at different speeds
     mm.add('(min-width: 861px)', () => {
       const starts = [0, 0.09, 0.2, 0.27, 0.4, 0.47, 0.56, 0.64];

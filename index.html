@@ -165,11 +165,17 @@
       <!-- ===== ON THE ICE — pinned scene: rink lines draw in while photos skate past ===== -->
       <section class="ice" aria-label="About our league">
         <div class="ice__stage">
-          <svg class="ice__rink" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
-            <path class="ice__line ice__line--red" pathLength="1" d="M500 0V310"/>
-            <path class="ice__line ice__line--red" pathLength="1" d="M500 1000V690"/>
-            <circle class="ice__line" pathLength="1" cx="500" cy="500" r="190"/>
-          </svg>
+          <!-- ice surface, painted lines, then snow and skate cuts over the paint -->
+          <div class="ice__surface" aria-hidden="true">
+            <img class="ice__texture" src="assets/ice.webp" alt="" width="1600" height="1600" loading="lazy">
+            <svg class="ice__rink" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" fill="none">
+              <path class="ice__line ice__line--red" pathLength="1" d="M500 0V474"/>
+              <path class="ice__line ice__line--red" pathLength="1" d="M500 1000V526"/>
+              <circle class="ice__line" pathLength="1" cx="500" cy="500" r="248"/>
+              <circle class="ice__dot" cx="500" cy="500" r="13"/>
+            </svg>
+            <img class="ice__texture" src="assets/ice-marks.webp" alt="" width="1600" height="1600" loading="lazy">
+          </div>
           <!-- decorative: every photo here is also in the gallery below -->
           <ul class="ice__photos" aria-hidden="true">
             <li class="ice__photo"><img src="assets/gallery/photo-2.webp" alt="" width="1600" height="1200" loading="lazy"></li>
