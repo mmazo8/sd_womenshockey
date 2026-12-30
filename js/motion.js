@@ -110,13 +110,13 @@
     });
   }
 
-  // Photos and logos open with a slanted wipe, like the hero photo. No fade, no turning.
-  function wipe(sel) {
+  // Photos are always visible: they only float up a little as the page scrolls.
+  function drift(sel, from, to) {
     $(sel).forEach((el) => {
-      gsap.fromTo(el, { clipPath: 'polygon(0% 0%, 0% 0%, -20% 100%, -20% 100%)' }, {
-        clipPath: 'polygon(0% 0%, 120% 0%, 100% 100%, -20% 100%)',
-        duration: 1.1, ease: 'power3.inOut', clearProps: 'clipPath',
-        scrollTrigger: { trigger: el, start: 'top 80%', once: true },
+      const size = window.innerWidth > 860 ? 1 : 0.4;   // phones have less room around photos
+      gsap.fromTo(el, { y: from * size }, {
+        y: to * size, ease: 'none',
+        scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
       });
     });
   }
@@ -228,13 +228,14 @@
   reveal('.league-detail__content > :not(.league-detail__title):not(.facts), .fact', { y: 36 }, 0.07);
   reveal('.option', { y: 50 });
   reveal('.upcoming .event', { y: 40 }, 0.08);
-  wipe('.gear__media');
+  drift('.gear__media', 40, -40);
   if (document.querySelector('.valk-hero')) {
     gsap.from('.valk-hero__title', { yPercent: 40, opacity: 0, duration: 0.9, ease: 'power3.out' });
     gsap.from('.valk-hero .jersey', { yPercent: 110, duration: 1.1, stagger: 0.15, delay: 0.15, ease: 'power3.out' });
     gsap.fromTo('.valk-team__photo', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.valk-team', start: 'top bottom', end: 'bottom bottom', scrub: true } });
   }
-  wipe('.league-detail__media img');
+  drift('.league-detail__media img:not(.league-detail__photo)', 20, -20);
+  drift('.league-detail__photo', 60, -20);
   reveal('.valk-about__title', { x: -70 });
   reveal('.photos__item', { y: 60 }, 0.06);
   reveal('.faq__item', { y: 30 }, 0.06);
