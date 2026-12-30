@@ -7,7 +7,7 @@
   const TYPES = {
     poway:     { name: 'Poway League',   empty: 'The Poway League plays Tuesdays at 9:15pm, 15 games per season. Dates for the next season are coming.' },
     pickup:    { name: 'UTC Pickup',     empty: 'No pickup dates this month.' },
-    clinic:    { name: 'Skills Clinic',  empty: 'No skills clinic dates are posted yet.' },
+    clinic:    { name: 'Skills Clinic',  empty: 'The skills clinic is paused for now. The next dates are TBD.' },
     valkyries: { name: 'Valkyries',      empty: 'The Valkyries season starts in late January at Poway: 15 games in 15 weeks, on weekends. Exact dates are coming.' },
     community: { name: 'Women’s Hockey', empty: 'No other women’s hockey events this month.' },
   };

@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#002f6c">
   <title>San Diego Women's Ice Hockey | Poway League &amp; UTC Pickup</title>
-  <meta name="description" content="Women's ice hockey in San Diego for all skill levels. Join the Poway women's league, Thursday night pickup at UTC Ice, or a skills clinic. New players welcome.">
+  <meta name="description" content="Women's ice hockey in San Diego for all skill levels. Join the Poway women's league or Thursday night pickup at UTC Ice. New players welcome.">
   <link rel="canonical" href="https://sdwomenshockey.com/">
 
   <!-- Link previews (Instagram, iMessage, Facebook, etc.) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="San Diego Women's Ice Hockey">
   <meta property="og:title" content="San Diego Women's Ice Hockey | Poway League &amp; UTC Pickup">
-  <meta property="og:description" content="Women's ice hockey in San Diego for all skill levels. Join the Poway women's league, Thursday night pickup at UTC Ice, or a skills clinic. New players welcome.">
+  <meta property="og:description" content="Women's ice hockey in San Diego for all skill levels. Join the Poway women's league or Thursday night pickup at UTC Ice. New players welcome.">
   <meta property="og:url" content="https://sdwomenshockey.com/">
   <meta property="og:image" content="https://sdwomenshockey.com/assets/social-share.jpg">
   <meta property="og:image:width" content="1200">
@@ -83,7 +83,7 @@
       "@id": "https://sdwomenshockey.com/#webpage",
       "url": "https://sdwomenshockey.com/",
       "name": "San Diego Women's Ice Hockey | Poway League & UTC Pickup",
-      "description": "Women's ice hockey in San Diego for all skill levels. Join the Poway women's league, Thursday night pickup at UTC Ice, or a skills clinic. New players welcome.",
+      "description": "Women's ice hockey in San Diego for all skill levels. Join the Poway women's league or Thursday night pickup at UTC Ice. New players welcome.",
       "isPartOf": {
         "@id": "https://sdwomenshockey.com/#website"
       },
@@ -116,7 +116,7 @@
                 <li class="nav__about"><p>Want to learn more about our leagues?</p><a href="/leagues" class="btn">About our leagues&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a></li>
                 <li><a class="nav__sublink" href="/poway"><img src="assets/menu-poway.webp" alt="" width="560" height="350" loading="lazy"><span class="nav__subname">Poway League</span><span class="nav__subtext">Tuesdays at 9:15pm</span></a></li>
                 <li><a class="nav__sublink" href="/utc"><img src="assets/menu-utc.webp" alt="" width="560" height="350" loading="lazy"><span class="nav__subname">UTC Pickup</span><span class="nav__subtext">Thursdays at 9:20pm</span></a></li>
-                <li><a class="nav__sublink" href="/skills"><img src="assets/menu-skills.webp" alt="" width="560" height="350" loading="lazy"><span class="nav__subname">Skills Clinic</span><span class="nav__subtext">All levels, at UTC</span></a></li>
+                <li><a class="nav__sublink" href="/skills"><img src="assets/menu-skills.webp" alt="" width="560" height="350" loading="lazy"><span class="nav__subname">Skills Clinic</span><span class="nav__subtext">Paused, dates TBD</span></a></li>
                 <li><a class="nav__sublink" href="/valkyries"><img src="assets/menu-valkyries.webp" alt="" width="560" height="350" loading="lazy"><span class="nav__subname">Valkyries</span><span class="nav__subtext">Our advanced D2 team</span></a></li>
               </ul>
             </li>
@@ -175,7 +175,7 @@
           <a class="tile__link" href="/skills">
             <span class="tile__media"><img src="assets/gallery/photo-12.webp" alt="San Diego women's hockey players of all levels gathered on the ice." width="1600" height="1200" loading="lazy"></span>
             <span class="tile__label">Skills Clinic</span>
-            <span class="tile__text">Join us at the UTC ice rink for a skills clinic of all levels!</span>
+            <span class="tile__text">Our clinic at the UTC ice rink is paused for now. Next dates TBD.</span>
           </a>
         </li>
         <li class="tile">
@@ -215,8 +215,8 @@
           </ul>
           <div class="ice__words">
             <p class="ice__word">All skill levels welcome</p>
-            <p class="ice__word">3 teams. 3&nbsp;seasons a&nbsp;year.</p>
-            <p class="ice__word">No experience required</p>
+            <p class="ice__word">3 teams, 3&nbsp;seasons a&nbsp;year</p>
+            <p class="ice__word">Ages 18 and&nbsp;up</p>
           </div>
         </div>
       </section>
@@ -237,7 +237,7 @@
             <img src="assets/rental-gear.webp" alt="A full set of rental hockey gear: helmet, shoulder pads, gloves, shin guards, pants, elbow pads, jersey, skates, socks and bag." width="600" height="655" loading="lazy">
           </div>
           <div class="gear__content">
-            <h2 class="gear__title" id="gear-title">Need gear? Rent it.</h2>
+            <h2 class="gear__title" id="gear-title">Rent your hockey gear</h2>
             <p class="gear__text">Our players get <strong>10% off</strong> their whole order at Rink Rat Rentals. Full sets and goalie gear ship to your door, and you can buy the gear if you want to keep it.</p>
             <p class="gear__code">
               <span>Use code <strong>SDW10</strong></span>
@@ -304,6 +304,7 @@
                 <label class="field__label" for="cf-skill">Skill Level<span aria-hidden="true">*</span></label>
                 <select class="field__input field__select" id="cf-skill" name="skill_level" required>
                   <option value="" disabled selected>Select your skill level</option>
+                  <option value="No experience">No experience</option>
                   <option value="Beginner">Beginner</option>
                   <option value="Intermediate">Intermediate</option>
                   <option value="Advanced">Advanced</option>
@@ -325,6 +326,20 @@
                   </label>
                   <label class="choice">
                     <input type="radio" name="played_varsity_aaa_college" value="No" required>
+                    <span>No</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="field field--choices">
+                <legend class="field__label">Do you need gear?<span aria-hidden="true">*</span></legend>
+                <div class="choices">
+                  <label class="choice">
+                    <input type="radio" name="needs_gear" value="Yes" required>
+                    <span>Yes</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="needs_gear" value="No" required>
                     <span>No</span>
                   </label>
                 </div>
@@ -383,12 +398,12 @@
             <div class="contact__director-group">
               <h3 class="contact__director-title">Poway Women&rsquo;s Director</h3>
               <p class="contact__person">
-                <span class="contact__person-name">Ashley Ajero</span>
-                <a href="mailto:ashleymajero@gmail.com">ashleymajero@gmail.com</a>
-              </p>
-              <p class="contact__person">
                 <span class="contact__person-name">Grace Kim</span>
                 <a href="mailto:gracelastnamekim@gmail.com">gracelastnamekim@gmail.com</a>
+              </p>
+              <p class="contact__person">
+                <span class="contact__person-name">Ashley Ajero</span>
+                <a href="mailto:ashleymajero@gmail.com">ashleymajero@gmail.com</a>
               </p>
             </div>
 
