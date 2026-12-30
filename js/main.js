@@ -10,17 +10,6 @@ if (!/(^|\.)(sdwomenshockey\.com|pages\.dev)$/.test(location.hostname)) {
 (function () {
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   document.querySelectorAll('[data-until]').forEach((el) => { if (el.dataset.until < today) el.remove(); });
-
-  document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(btn.dataset.copy);
-      btn.textContent = 'Copied';
-    } catch (err) {
-      btn.textContent = btn.dataset.copy;   // copying isn't allowed here
-    }
-    btn.setAttribute('aria-label', btn.textContent);
-    setTimeout(() => { btn.textContent = 'Copy'; btn.setAttribute('aria-label', 'Copy code ' + btn.dataset.copy); }, 2500);
-  }));
 })();
 
 /* Mobile navigation toggle */
@@ -197,14 +186,15 @@ const GALLERY_ITEMS = [
   });
 })();
 
-/* Contact form: links such as /contact?for=poway tick the matching boxes */
+/* Contact form: links such as /contact?for=poway (or for=gear) tick the matching boxes */
 const JOIN_FOR = (function () {
   const boxes = { poway: 'Poway League', utc: 'UTC Pick Up Hockey', skills: 'Learn to Play & Skills', learn: 'Learn to Play & Skills' };
   const asked = new URLSearchParams(location.search).get('for');
-  if (asked !== 'valkyries' && !Object.hasOwn(boxes, asked || '')) return 'general';
+  if (asked !== 'valkyries' && asked !== 'gear' && !Object.hasOwn(boxes, asked || '')) return 'general';
   document.querySelectorAll('.contact-form input').forEach((input) => {
     if (input.name === 'interests[]' && input.value === boxes[asked]) input.checked = true;
     if (asked === 'valkyries' && input.name === 'interested_in_valkyries' && input.value === 'Yes') input.checked = true;
+    if (asked === 'gear' && input.name === 'needs_gear' && input.value === 'Yes') input.checked = true;
   });
   return asked;
 })();
@@ -218,7 +208,6 @@ const JOIN_FOR = (function () {
    join_click       a link to the form        league, placement: header, footer or page
    email_click      an email link             placement
    calendar_filter  a calendar filter         league
-   copy_code        rental code copied
    faq_open         a question opened         question
    ============================================================ */
 (function () {
@@ -233,7 +222,6 @@ const JOIN_FOR = (function () {
     }
     const filter = e.target.closest('[data-filter]');
     if (filter) track('calendar_filter', { league: filter.dataset.filter });
-    if (e.target.closest('[data-copy]')) track('copy_code');
     const question = e.target.closest('.faq__question');
     if (question && !question.parentElement.open) track('faq_open', { question: question.textContent.trim().slice(0, 100) });
   });

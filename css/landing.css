@@ -734,6 +734,13 @@ body.landing {
 .league-detail__media { order: -1; }
 .league-detail__media img { width: min(56vw, 230px); }
 
+/* leagues page: a wide photo, then the logo of each league */
+.league-logos { position: relative; z-index: 1; display: grid; gap: var(--space-4); margin-top: var(--space-7); }
+.league-logos__link { position: relative; isolation: isolate; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: 9.5rem; margin-inline: 0.8rem; padding: var(--space-3) var(--space-6); }
+.league-logos__link::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fff; transform: skewX(-5deg); }
+.league-logos__link--dark::before { background: #07090d; }
+.league-logos img { width: 100%; height: 100%; object-fit: contain; }
+
 /* big numbers */
 .facts { display: grid; gap: var(--space-4); width: 100%; }
 .fact {
@@ -786,6 +793,9 @@ body.landing {
   .league-detail--alt .league-detail__media { order: -1; }
   .facts { grid-template-columns: repeat(3, auto); gap: var(--space-5); }
   .fact { flex-direction: column; gap: var(--space-2); }
+  .league-detail__inner--wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+  .league-logos { grid-template-columns: repeat(3, 1fr); gap: var(--space-5); margin-top: var(--space-8); }
+  .league-logos__link { height: 13rem; }
   /* beside a photo, the facts stack so the photo can be big */
   .league-detail .facts { grid-template-columns: 1fr; gap: var(--space-4); }
   .league-detail .fact { flex-direction: row; gap: 0 var(--space-3); }
@@ -927,20 +937,6 @@ body.landing {
 .gear__media img { width: min(82%, 22rem); height: auto; margin-inline: auto; }
 .gear__title { color: var(--color-accent); font-size: clamp(3.2rem, 1.6rem + 4.6vw, 6rem); margin-bottom: var(--space-4); }
 .gear__text { font-size: var(--fs-lg); line-height: 1.4; max-width: 44ch; margin-bottom: var(--space-5); }
-.gear__code {
-  position: relative;
-  isolation: isolate;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-4);
-  margin: 0 0 var(--space-5) 0.5rem;
-  padding: 0.4rem 0.6rem 0.4rem 1.3rem;
-  font-size: var(--fs-lg);
-}
-.gear__code::before { content: ""; position: absolute; inset: 0; z-index: -1; border: 3px solid #fff; transform: skewX(var(--slant)); }
-.gear__code strong { font-family: var(--font-heading); font-style: italic; font-weight: 900; font-stretch: 75%; font-size: 2.4rem; line-height: 1; padding-left: 0.3rem; vertical-align: -0.1em; }
-.gear__copy { min-width: 5.2rem; min-height: 2.9rem; border: 0; background: #fff; color: #07090d; font: 700 var(--fs-base) var(--font-body); cursor: pointer; transform: skewX(var(--slant)); }
-@media (hover: hover) and (pointer: fine) { .gear__copy:hover { background: var(--color-accent); } }
 .gear__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5) var(--space-6); padding-left: 0.35rem; margin-bottom: var(--space-5); }
 .gear__logo { width: 105px; height: auto; }
 .gear__terms { font-size: var(--fs-base); color: #c9d2de; margin: 0; }
