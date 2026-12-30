@@ -497,9 +497,10 @@ body.landing {
 
 @media (min-width: 861px) {
   .teams { padding-block: var(--space-9) calc(var(--space-9) + 5vw); }
-  .team { flex-direction: row; height: min(36rem, calc(100svh - var(--header-h) - 5rem)); }
+  .teams .container { max-width: 100rem; }   /* wider than the text, so the photos are big */
+  .team { flex-direction: row; height: min(44rem, calc(100svh - var(--header-h) - 4rem)); }
   .team__name {
-    flex: 0 0 44%;
+    flex: 0 0 40%;
     align-self: flex-end;
     font-size: clamp(4.5rem, 9.6vw, 9rem);
     padding: 0 0 var(--space-6) var(--space-6);
@@ -713,7 +714,7 @@ body.landing {
   color: #fff;
 }
 .league-detail--dark .league-detail__title { color: var(--color-accent); }
-.league-detail__media .league-detail__photo { display: block; width: 100%; max-width: 420px; margin-top: var(--space-5); }
+.league-detail__media .league-detail__photo { display: block; width: 100%; max-width: none; margin-top: var(--space-5); }
 .btn-row { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-5); padding-left: 0.35rem; }
 .league-detail__inner { position: relative; z-index: 1; display: grid; gap: var(--space-6); }
 .league-detail__content { display: grid; gap: var(--space-5); justify-items: start; }
@@ -767,14 +768,18 @@ body.landing {
 
 @media (min-width: 861px) {
   .league-detail { padding-block: calc(var(--cut) + var(--space-9)); }
-  .league-detail__inner { grid-template-columns: 1.7fr 1fr; align-items: center; gap: var(--space-8); }
+  .league-detail__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: var(--space-8); }
   .league-detail__media { order: 0; }
-  .league-detail__media img { width: 100%; max-width: 420px; }
+  .league-detail__media { text-align: center; }
+  .league-detail__media img { width: min(60%, 340px); margin-inline: auto; }
   .league-detail__media .league-detail__photo--big { max-width: none; margin-top: 0; }
-  .league-detail--alt .league-detail__inner { grid-template-columns: 1fr 1.7fr; }
+  .league-detail--alt .league-detail__inner { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
   .league-detail--alt .league-detail__media { order: -1; }
   .facts { grid-template-columns: repeat(3, auto); gap: var(--space-5); }
   .fact { flex-direction: column; gap: var(--space-2); }
+  /* beside a photo, the facts stack so the photo can be big */
+  .league-detail .facts { grid-template-columns: 1fr; gap: var(--space-4); }
+  .league-detail .fact { flex-direction: row; gap: 0 var(--space-3); }
 }
 
 /* ============================================================

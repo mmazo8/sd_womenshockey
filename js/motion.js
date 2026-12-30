@@ -103,10 +103,21 @@
       start: 'top 90%',
       once: true,
       onEnter: (batch) => gsap.to(batch, {
-        opacity: 1, x: 0, y: 0, scale: 1, rotation: 0,
+        opacity: 1, x: 0, y: 0, scale: 1,
         duration: 0.9, ease: 'power3.out', stagger: stagger || 0.1,
         clearProps: 'transform,opacity',
       }),
+    });
+  }
+
+  // Photos and logos open with a slanted wipe, like the hero photo. No fade, no turning.
+  function wipe(sel) {
+    $(sel).forEach((el) => {
+      gsap.fromTo(el, { clipPath: 'polygon(0% 0%, 0% 0%, -20% 100%, -20% 100%)' }, {
+        clipPath: 'polygon(0% 0%, 120% 0%, 100% 100%, -20% 100%)',
+        duration: 1.1, ease: 'power3.inOut', clearProps: 'clipPath',
+        scrollTrigger: { trigger: el, start: 'top 80%', once: true },
+      });
     });
   }
 
@@ -217,13 +228,14 @@
   reveal('.league-detail__content > :not(.league-detail__title):not(.facts), .fact', { y: 36 }, 0.07);
   reveal('.option', { y: 50 });
   reveal('.upcoming .event', { y: 40 }, 0.08);
-  reveal('.gear__media', { x: -60, rotation: -3 });
+  wipe('.gear__media');
   if (document.querySelector('.valk-hero')) {
     gsap.from('.valk-hero__title', { yPercent: 40, opacity: 0, duration: 0.9, ease: 'power3.out' });
-    gsap.from('.valk-hero .jersey', { y: 140, rotation: (i) => (i ? 8 : -8), opacity: 0, duration: 1.1, stagger: 0.15, delay: 0.15, ease: 'power3.out' });
+    gsap.from('.valk-hero .jersey', { yPercent: 110, duration: 1.1, stagger: 0.15, delay: 0.15, ease: 'power3.out' });
     gsap.fromTo('.valk-team__photo', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.valk-team', start: 'top bottom', end: 'bottom bottom', scrub: true } });
   }
-  reveal('.league-detail__media img, .valk-about__title', { scale: 0.7, rotation: -10 });
+  wipe('.league-detail__media img');
+  reveal('.valk-about__title', { x: -70 });
   reveal('.photos__item', { y: 60 }, 0.06);
   reveal('.faq__item', { y: 30 }, 0.06);
   reveal('.contact__title', { x: -70 });
