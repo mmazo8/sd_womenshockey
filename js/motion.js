@@ -134,7 +134,7 @@
     });
   }
 
-  /* On the ice: rink lines draw in, words change at center ice, photos pass */
+  /* On the ice: words change at center ice, photos pass */
   if (has('.ice')) {
     const words = gsap.utils.toArray('.ice__word');
     const photos = gsap.utils.toArray('.ice__photo');
@@ -150,9 +150,10 @@
     });
     scene.to({}, { duration: 0.8 });
 
-    gsap.from('.ice__line', {
-      strokeDashoffset: 1, ease: 'none', stagger: 0.15,
-      scrollTrigger: { trigger: '.ice', start: 'top 70%', end: 'top top', scrub: 0.5 },
+    // have the photos ready before they are needed, so none stalls the scroll
+    ScrollTrigger.create({
+      trigger: '.ice', start: 'top 250%', once: true,
+      onEnter: () => document.querySelectorAll('.ice img').forEach((img) => { img.loading = 'eager'; img.decode().catch(() => {}); }),
     });
 
     // the camera settles onto center ice, then keeps drifting in
