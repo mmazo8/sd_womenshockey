@@ -192,8 +192,8 @@ body.landing {
   .nav__item.is-shut .nav__sub { transition: none; }
   .nav__more[aria-expanded="true"]::before { transform: translateY(0.3rem) rotate(225deg); }
   .nav__about { display: grid; align-content: start; gap: var(--space-4); padding-right: var(--space-4); }
-  .nav__about p { font-size: var(--fs-lg); line-height: 1.3; }
-  .nav__about a { justify-self: start; color: var(--color-accent); font-size: var(--fs-lg); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .nav__about p { font-family: var(--font-heading); font-style: italic; font-weight: 900; font-stretch: 80%; text-transform: uppercase; font-size: clamp(1.5rem, 2.2vw, 2.4rem); line-height: 1; text-wrap: balance; }
+  .nav__about .btn { justify-self: start; margin-left: 0.35rem; padding-inline: 1.4rem; white-space: nowrap; }
   .nav__sublink { display: block; }
   .nav__sublink img { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; margin-bottom: var(--space-3); outline: 3px solid transparent; transition: outline-color var(--transition); }
   .nav__sublink:hover img, .nav__sublink[aria-current] img { outline-color: var(--color-accent); }

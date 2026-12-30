@@ -29,7 +29,7 @@ const EVENTS_SHEET = '1BBaqKdu8yWLBfPvoFZL_DKzqxyT3NmYxRgdq_4s3PKA';
 */
 const EVENTS = [
   /* ---- Our events ---- */
-  { type: 'poway', title: 'Poway Women’s League', date: '2027-01-05', time: '21:15', repeat: 'weekly', skip: [],
+  { type: 'poway', title: 'Poway Women’s League', date: '2027-01-05', time: '21:15', repeat: 'weekly', until: '2027-03-31', skip: ['2027-01-26'],
     place: 'The Rinks - Poway Ice', note: 'All skill levels.' },
   { type: 'pickup', title: 'UTC Women’s Pickup', date: '2027-01-07', time: '21:20', repeat: 'weekly', skip: [],
     place: 'UTC Ice Sports Center', note: '$35 to play, or $100 a month for unlimited games.' },
