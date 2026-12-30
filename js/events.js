@@ -34,6 +34,7 @@ const EVENTS = [
   { type: 'pickup', title: 'UTC Women’s Pickup', date: '2027-01-07', time: '21:20', repeat: 'weekly', skip: [],
     place: 'UTC Ice Sports Center', note: '$35 to play, or $100 a month for unlimited games.' },
 
+  { type: 'valkyries', title: 'Valkyries Season Starts', date: '2027-01-22', place: 'The Rinks - Poway Ice', note: '15 games in 15 weeks.' },
   { type: 'community', title: 'Gulls Game Night', date: '2027-01-26', time: '19:00', place: 'Pechanga Arena, San Diego', note: 'We’re going as a group! San Diego Gulls vs Bakersfield Condors.', link: 'https://www.axs.com/events/1583506/san-diego-gulls-vs-bakersfield-condors-tickets?skin=sdgulls' },
 
   /* ---- Women's hockey events by others ----

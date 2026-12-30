@@ -8,7 +8,7 @@
     poway:     { name: 'Poway League',   empty: 'The Poway League plays Tuesdays at 9:15pm, 15 games per season. Dates for the next season are coming.' },
     pickup:    { name: 'UTC Pickup',     empty: 'No pickup dates this month.' },
     clinic:    { name: 'Skills Clinic',  empty: 'The skills clinic is paused for now. The next dates are TBD.' },
-    valkyries: { name: 'Valkyries',      empty: 'The Valkyries season starts in late January at Poway: 15 games in 15 weeks, on weekends. Exact dates are coming.' },
+    valkyries: { name: 'Valkyries',      empty: 'The Valkyries season starts January 22 at Poway, with 15 games in 15 weeks, on weekends. Game times are coming.' },
     community: { name: 'Women’s Hockey', empty: 'No other women’s hockey events this month.' },
   };
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
