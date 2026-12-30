@@ -1092,7 +1092,7 @@ button.cal__day { cursor: pointer; }
   .valk-about { padding-block: var(--space-9); }
   .valk-about__inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--space-8); align-items: center; }
   .valk-about__title { margin: 0; }
-  .valk-about__facts { grid-column: 1 / -1; grid-template-columns: repeat(4, auto); }
+  .valk-about__facts { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); }
 }
 
 /* ============================================================
