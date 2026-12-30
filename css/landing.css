@@ -734,13 +734,6 @@ body.landing {
 .league-detail__media { order: -1; }
 .league-detail__media img { width: min(56vw, 230px); }
 
-/* leagues page: a wide photo, then the logo of each league */
-.league-logos { position: relative; z-index: 1; display: grid; gap: var(--space-4); margin-top: var(--space-7); }
-.league-logos__link { position: relative; isolation: isolate; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: 9.5rem; margin-inline: 0.8rem; padding: var(--space-3) var(--space-6); }
-.league-logos__link::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fff; transform: skewX(-5deg); }
-.league-logos__link--dark::before { background: #07090d; }
-.league-logos img { width: 100%; height: 100%; object-fit: contain; }
-
 /* big numbers */
 .facts { display: grid; gap: var(--space-4); width: 100%; }
 .fact {
@@ -794,8 +787,6 @@ body.landing {
   .facts { grid-template-columns: repeat(3, auto); gap: var(--space-5); }
   .fact { flex-direction: column; gap: var(--space-2); }
   .league-detail__inner--wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
-  .league-logos { grid-template-columns: repeat(3, 1fr); gap: var(--space-5); margin-top: var(--space-8); }
-  .league-logos__link { height: 13rem; }
   /* beside a photo, the facts stack so the photo can be big */
   .league-detail .facts { grid-template-columns: 1fr; gap: var(--space-4); }
   .league-detail .fact { flex-direction: row; gap: 0 var(--space-3); }
