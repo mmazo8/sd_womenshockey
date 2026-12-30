@@ -65,7 +65,6 @@
   document.documentElement.classList.add('has-motion');
 
   if (window.Lenis) {
-    const headerH = () => document.querySelector('.site-header').offsetHeight;
     const lenis = new Lenis();   // touch screens keep their own native scrolling
     window.lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
@@ -76,17 +75,16 @@
       if (document.body.style.overflow === 'hidden') lenis.stop();
       else lenis.start();
     }).observe(document.body, { attributes: true, attributeFilter: ['style'] });
-    // links to a section on this page
+    // links to a section on this page (Lenis leaves room for the header: scroll-padding-top in base.css)
     document.querySelectorAll('a[href*="#"]').forEach((a) => a.addEventListener('click', (e) => {
       const url = new URL(a.href);
       const target = url.hash.length > 1 && document.getElementById(url.hash.slice(1));
       if (url.pathname !== location.pathname || !target || a.classList.contains('skip-link')) return;
       e.preventDefault();
       history.pushState(null, '', url.hash);
-      const pinned = target.classList.contains('hobby__anchor');
       requestAnimationFrame(() => {
         lenis.start();
-        lenis.scrollTo(target, { offset: pinned ? 0 : -headerH(), duration: 1.4 });
+        lenis.scrollTo(target, { duration: 1.4 });
       });
     }));
   }
@@ -168,7 +166,7 @@
     mm.add('(max-width: 860px)', () => {
       photos.forEach((p, i) => {
         const lane = Math.floor(i / 2);
-        const step = window.innerWidth * 0.5;
+        const step = window.innerWidth * 0.68;
         const from = i % 2 ? (lane - 3) * step + window.innerWidth * 0.3 : lane * step + window.innerWidth * 0.2;
         gsap.fromTo(p, { x: from }, {
           x: from + (i % 2 ? 1 : -1) * step * 2, ease: 'none',
@@ -187,7 +185,7 @@
     });
   });
 
-  /* Learn: the photo opens from the middle until it fills the screen */
+  /* New players: the photo opens from the middle until it fills the screen */
   if (has('.hobby')) {
     gsap.timeline({
       defaults: { ease: 'none' },
@@ -200,13 +198,13 @@
       .fromTo('.hobby__content > *', { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.25, stagger: 0.05 }, 0.8);
   }
 
-  /* Background lettering slides in from alternating sides and locks into place */
+  /* Background lettering drifts a little as its section scrolls in */
   document.querySelectorAll('[data-watermark]').forEach((mark) => {
     let anim;
     function slide() {
       if (anim) { anim.scrollTrigger.kill(); anim.kill(); }
       anim = gsap.from(mark.children, {
-        xPercent: (i) => (i % 2 ? 45 : -45), ease: 'none', stagger: 0.06,
+        xPercent: (i) => (i % 2 ? 3 : -3), ease: 'none',
         scrollTrigger: { trigger: mark.parentElement.closest('section'), start: 'top bottom', end: 'top 30%', scrub: 0.6 },
       });
     }

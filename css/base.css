@@ -31,7 +31,7 @@
   --fs-lg:   clamp(1.15rem, 1.05rem + 0.45vw, 1.45rem);
   --fs-xl:   clamp(1.6rem, 1.35rem + 1.1vw, 2.3rem);
   --fs-2xl:  clamp(2.6rem, 1.7rem + 3.9vw, 5.5rem);
-  --fs-3xl:  clamp(3.4rem, 1.2rem + 9.4vw, 10rem);
+  --fs-3xl:  clamp(2.8rem, 1.2rem + 6.6vw, 7.5rem);
 
   --lh-tight: 0.92;
   --lh-snug:  1.25;

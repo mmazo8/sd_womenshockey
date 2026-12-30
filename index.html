@@ -93,8 +93,17 @@
 
         <nav class="nav" id="primary-nav" aria-label="Primary">
           <ul class="nav__list">
-            <li><a class="nav__link" href="/leagues">Women&rsquo;s Leagues</a></li>
-            <li><a class="nav__link" href="#learn">Learn to Play</a></li>
+            <li class="nav__item">
+              <a class="nav__link" href="/leagues">Women&rsquo;s Leagues</a>
+              <button class="nav__more" type="button" aria-label="Show the leagues" aria-expanded="false" aria-controls="leagues-menu"></button>
+              <ul class="nav__sub" id="leagues-menu">
+                <li><a class="nav__sublink" href="/leagues#poway">Poway</a></li>
+                <li><a class="nav__sublink" href="/leagues#utc">UTC Pickup</a></li>
+                <li><a class="nav__sublink" href="/leagues#skills">Skills Clinic</a></li>
+                <li><a class="nav__sublink" href="/leagues#valkyries">Valkyries</a></li>
+              </ul>
+            </li>
+            <li><a class="nav__link" href="/learn">Learn to Play</a></li>
             <li><a class="nav__link" href="/calendar">Calendar</a></li>
             <li><a class="nav__link" href="/contact">Contact Us</a></li>
           </ul>
@@ -140,13 +149,13 @@
         </li>
         <li class="tile">
           <a class="tile__link" href="/leagues#utc">
-            <span class="tile__media"><img src="assets/leagues-utc-pickup.webp" alt="Welcome to UTC Ice signage at the rink entrance." width="875" height="584" loading="lazy"></span>
+            <span class="tile__media"><img src="assets/utc-ice.webp" alt="The ice rink at UTC Ice Sports Center, with the UTC Ice logo." width="875" height="700" loading="lazy"></span>
             <span class="tile__label">UTC Pickup</span>
             <span class="tile__text">Join us at the UTC ice rink for women&rsquo;s pick up hockey!</span>
           </a>
         </li>
         <li class="tile">
-          <a class="tile__link" href="/contact">
+          <a class="tile__link" href="/leagues#skills">
             <span class="tile__media"><img src="assets/gallery/photo-12.webp" alt="San Diego women's hockey players of all levels gathered on the ice." width="1600" height="1200" loading="lazy"></span>
             <span class="tile__label">Skills Clinic</span>
             <span class="tile__text">Join us at the UTC ice rink for a skills clinic of all levels!</span>
@@ -195,28 +204,6 @@
         </div>
       </section>
 
-      <!-- ===== TEAMS — cards stack on top of each other while scrolling ===== -->
-      <section class="teams" id="teams" aria-labelledby="teams-title">
-        <div class="container">
-          <h2 class="teams__title" id="teams-title">Meet the Poway teams</h2>
-          <ul class="teams__stack">
-          <li class="team team--bandits">
-            <h3 class="team__name">Trash Bandits</h3>
-            <div class="team__media"><img src="assets/gallery/photo-11.webp" alt="Trash Bandits players in green jerseys posing with their goalie." width="1024" height="768" loading="lazy"></div>
-          </li>
-          <li class="team team--goalden">
-            <h3 class="team__name">Goalden Girls</h3>
-            <div class="team__media"><img src="assets/gallery/photo-1.webp" alt="The Goalden Girls in yellow jerseys posing on the ice." width="1600" height="1200" loading="lazy"></div>
-          </li>
-          <li class="team team--sirens">
-            <h3 class="team__name">Sirens</h3>
-            <div class="team__media"><img src="assets/hero.webp" alt="Sirens players in blue jerseys defending their net." width="1252" height="851" loading="lazy"></div>
-          </li>
-          </ul>
-          <a href="/leagues#poway" class="btn btn--white">See how the league works&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
-        </div>
-      </section>
-
       <!-- ===== COMING UP — next events from the Google Sheet named in js/events.js ===== -->
       <section class="upcoming" aria-labelledby="upcoming-title">
         <div class="container">
@@ -248,9 +235,8 @@
         </div>
       </section>
 
-      <!-- ===== LEARN — pinned scene: team photo opens up to fill the screen ===== -->
+      <!-- ===== NEW PLAYERS — pinned scene: team photo opens up to fill the screen ===== -->
       <section class="hobby" aria-labelledby="hobby-title">
-        <span class="hobby__anchor" id="learn"></span>
         <div class="hobby__stage">
           <span class="watermark" data-watermark aria-hidden="true">San&nbsp;Diego Women&rsquo;s Hockey</span>
           <div class="hobby__media">
@@ -430,7 +416,7 @@
         </a>
         <ul class="site-footer__links">
           <li><a href="/leagues">Women&rsquo;s Leagues</a></li>
-          <li><a href="/#learn">Learn to Play</a></li>
+          <li><a href="/learn">Learn to Play</a></li>
           <li><a href="/calendar">Calendar</a></li>
           <li><a href="/contact">Contact Us</a></li>
         </ul>

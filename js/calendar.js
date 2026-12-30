@@ -5,7 +5,7 @@
    ============================================================ */
 (async function () {
   const TYPES = {
-    poway:     { name: 'Poway League',   empty: 'No Poway League dates are posted yet.' },
+    poway:     { name: 'Poway League',   empty: 'The Poway League plays Tuesdays at 9:15pm, 15 games per season. Season dates are coming.' },
     pickup:    { name: 'UTC Pickup',     empty: 'No pickup dates this month.' },
     clinic:    { name: 'Skills Clinic',  empty: 'No skills clinic dates are posted yet.' },
     valkyries: { name: 'Valkyries',      empty: 'The Valkyries season starts in late January at Poway: 15 games in 15 weeks, on weekends. Exact dates are coming.' },

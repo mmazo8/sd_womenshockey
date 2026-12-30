@@ -105,8 +105,17 @@
 
         <nav class="nav" id="primary-nav" aria-label="Primary">
           <ul class="nav__list">
-            <li><a class="nav__link" href="/leagues">Women&rsquo;s Leagues</a></li>
-            <li><a class="nav__link" href="/#learn">Learn to Play</a></li>
+            <li class="nav__item">
+              <a class="nav__link" href="/leagues">Women&rsquo;s Leagues</a>
+              <button class="nav__more" type="button" aria-label="Show the leagues" aria-expanded="false" aria-controls="leagues-menu"></button>
+              <ul class="nav__sub" id="leagues-menu">
+                <li><a class="nav__sublink" href="/leagues#poway">Poway</a></li>
+                <li><a class="nav__sublink" href="/leagues#utc">UTC Pickup</a></li>
+                <li><a class="nav__sublink" href="/leagues#skills">Skills Clinic</a></li>
+                <li><a class="nav__sublink" href="/leagues#valkyries">Valkyries</a></li>
+              </ul>
+            </li>
+            <li><a class="nav__link" href="/learn">Learn to Play</a></li>
             <li><a class="nav__link" href="/calendar">Calendar</a></li>
             <li><a class="nav__link" href="/contact">Contact Us</a></li>
           </ul>
@@ -173,7 +182,7 @@
         </a>
         <ul class="site-footer__links">
           <li><a href="/leagues">Women&rsquo;s Leagues</a></li>
-          <li><a href="/#learn">Learn to Play</a></li>
+          <li><a href="/learn">Learn to Play</a></li>
           <li><a href="/calendar">Calendar</a></li>
           <li><a href="/contact">Contact Us</a></li>
         </ul>

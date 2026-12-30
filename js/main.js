@@ -1,7 +1,7 @@
 /* Clean page addresses: /contact instead of /contact.html.
-   GitHub Pages serves both, so old .html links keep working. */
+   GitHub Pages and the staging site serve both, so old .html links keep working. */
 (function () {
-  const live = /(^|\.)sdwomenshockey\.com$/.test(location.hostname);
+  const live = /(^|\.)(sdwomenshockey\.com|pages\.dev)$/.test(location.hostname);
   if (live) {
     const clean = location.pathname.replace(/(index)?\.html$/, '');
     if (clean !== location.pathname) {
@@ -9,8 +9,8 @@
     }
   } else {
     // Live Server and other previews only know the .html names
-    document.querySelectorAll('a[href^="/leagues"], a[href^="/contact"], a[href^="/calendar"], a[href^="/valkyries"]').forEach((a) => {
-      a.setAttribute('href', a.getAttribute('href').replace(/^\/(leagues|contact|calendar|valkyries)/, '/$1.html'));
+    document.querySelectorAll('a[href^="/leagues"], a[href^="/contact"], a[href^="/calendar"], a[href^="/valkyries"], a[href^="/learn"]').forEach((a) => {
+      a.setAttribute('href', a.getAttribute('href').replace(/^\/(leagues|contact|calendar|valkyries|learn)/, '/$1.html'));
     });
   }
 })();
@@ -52,11 +52,31 @@
   window.matchMedia('(min-width: 1080px)').addEventListener('change', () => setOpen(false));
 
   // Close on link click or Escape
-  nav.querySelectorAll('.nav__link').forEach((link) =>
+  nav.querySelectorAll('.nav__link, .nav__sublink').forEach((link) =>
     link.addEventListener('click', () => setOpen(false))
   );
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && nav.dataset.open === 'true') { setOpen(false); toggle.focus(); }
+  });
+})();
+
+/* Leagues dropdown: hover opens it (css); the arrow button does for touch and keyboard */
+(function () {
+  const item = document.querySelector('.nav__item');
+  if (!item) return;
+  const more = item.querySelector('.nav__more');
+  const setOpen = (open) => more.setAttribute('aria-expanded', String(open));
+
+  more.addEventListener('click', () => setOpen(more.getAttribute('aria-expanded') !== 'true'));
+  // choosing a league closes the list, even while the mouse is still over it
+  item.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { setOpen(false); item.classList.add('is-shut'); }));
+  item.addEventListener('mouseleave', () => item.classList.remove('is-shut'));
+  item.addEventListener('focusout', (e) => { if (!item.contains(e.relatedTarget)) setOpen(false); });
+  document.addEventListener('click', (e) => { if (!item.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (more.getAttribute('aria-expanded') === 'true') { setOpen(false); more.focus(); }
+    item.classList.add('is-shut');
   });
 })();
 
