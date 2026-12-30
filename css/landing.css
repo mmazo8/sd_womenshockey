@@ -134,7 +134,7 @@ body.landing {
 }
 .nav__link:hover, .nav__link[aria-current] { color: var(--color-accent); text-decoration: none; }
 .nav__more { display: none; }
-.nav__sub { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 var(--space-6); padding-top: var(--space-2); }
+.nav__sub { display: grid; justify-content: start; gap: 0; padding-top: var(--space-2); }
 .nav__sublink { display: flex; align-items: center; min-height: 2.75rem; color: #fff; font-size: 1.35rem; font-weight: 600; }
 .nav__sublink:hover, .nav__sublink[aria-current] { color: var(--color-accent); text-decoration: none; }
 .nav__sublink img, .nav__subtext, .nav__about { display: none; }   /* only in the desktop mega menu */
