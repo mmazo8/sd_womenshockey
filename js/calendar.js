@@ -239,7 +239,8 @@
     picked = null;
     const url = new URL(location.href);
     if (type === 'all') url.searchParams.delete('show'); else url.searchParams.set('show', type);
-    history.replaceState(history.state, '', url);
+    // called this way so Google Analytics doesn't count a filter as another page view
+    History.prototype.replaceState.call(history, history.state, '', url);
     draw();
   }));
   document.getElementById('cal-prev').addEventListener('click', () => move(-1));

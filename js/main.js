@@ -1,19 +1,10 @@
-/* Clean page addresses: /contact instead of /contact.html.
-   GitHub Pages and the staging site serve both, so old .html links keep working. */
-(function () {
-  const live = /(^|\.)(sdwomenshockey\.com|pages\.dev)$/.test(location.hostname);
-  if (live) {
-    const clean = location.pathname.replace(/(index)?\.html$/, '');
-    if (clean !== location.pathname) {
-      history.replaceState(history.state, '', clean + location.search + location.hash);
-    }
-  } else {
-    // Live Server and other previews only know the .html names
-    document.querySelectorAll('a[href^="/leagues"], a[href^="/contact"], a[href^="/calendar"], a[href^="/valkyries"], a[href^="/learn"]').forEach((a) => {
-      a.setAttribute('href', a.getAttribute('href').replace(/^\/(leagues|contact|calendar|valkyries|learn)/, '/$1.html'));
-    });
-  }
-})();
+/* Page addresses have no .html on the live and staging sites (see the script in each page's head).
+   Live Server and other local previews only know the .html names. */
+if (!/(^|\.)(sdwomenshockey\.com|pages\.dev)$/.test(location.hostname)) {
+  document.querySelectorAll('a[href^="/"]').forEach((a) => {
+    a.setAttribute('href', a.getAttribute('href').replace(/^\/([a-z]+)(?=[?#]|$)/, '/$1.html'));
+  });
+}
 
 /* Offers with a last day: <section data-until="2027-06-30"> disappears after it */
 (function () {
@@ -206,10 +197,48 @@ const GALLERY_ITEMS = [
   });
 })();
 
-/* Tell Google Analytics that a contact form was sent. None of the answers are included. */
-document.querySelectorAll('.contact-form').forEach((form) => form.addEventListener('submit', () => {
-  if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_name: 'contact' });
-}));
+/* Contact form: links such as /contact?for=poway tick the matching boxes */
+const JOIN_FOR = (function () {
+  const boxes = { poway: 'Poway League', utc: 'UTC Pick Up Hockey', skills: 'Learn to Play & Skills', learn: 'Learn to Play & Skills' };
+  const asked = new URLSearchParams(location.search).get('for');
+  if (asked !== 'valkyries' && !Object.hasOwn(boxes, asked || '')) return 'general';
+  document.querySelectorAll('.contact-form input').forEach((input) => {
+    if (input.name === 'interests[]' && input.value === boxes[asked]) input.checked = true;
+    if (asked === 'valkyries' && input.name === 'interested_in_valkyries' && input.value === 'Yes') input.checked = true;
+  });
+  return asked;
+})();
+
+/* ============================================================
+   GOOGLE ANALYTICS EVENTS
+   Page views, scrolling and clicks to other sites are recorded by Google already.
+   Never send names, email addresses or form answers from here.
+
+   generate_lead    contact form sent         league: page the visitor came from
+   join_click       a link to the form        league, placement: header, footer or page
+   email_click      an email link             placement
+   calendar_filter  a calendar filter         league
+   copy_code        rental code copied
+   faq_open         a question opened         question
+   ============================================================ */
+(function () {
+  const track = (name, details) => { if (typeof gtag === 'function') gtag('event', name, details || {}); };
+  const placeOf = (el) => (el.closest('.site-header') ? 'header' : el.closest('.site-footer') ? 'footer' : 'page');
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (link && link.protocol === 'mailto:') track('email_click', { placement: placeOf(link) });
+    else if (link && /^\/contact(\.html)?$/.test(link.pathname) && link.host === location.host) {
+      track('join_click', { league: new URLSearchParams(link.search).get('for') || 'general', placement: placeOf(link) });
+    }
+    const filter = e.target.closest('[data-filter]');
+    if (filter) track('calendar_filter', { league: filter.dataset.filter });
+    if (e.target.closest('[data-copy]')) track('copy_code');
+    const question = e.target.closest('.faq__question');
+    if (question && !question.parentElement.open) track('faq_open', { question: question.textContent.trim().slice(0, 100) });
+  });
+  document.querySelectorAll('.contact-form').forEach((form) => form.addEventListener('submit', () => track('generate_lead', { league: JOIN_FOR })));
+})();
 
 /* Footer year */
 (function () {

@@ -213,8 +213,9 @@
   });
 
   reveal('.tile__label', { y: 50, scale: 0.8 }, 0.12);
-  reveal('.teams__title, .upcoming__title, .gear__title, .cal-head__title, .faq__title, .league-detail__title', { x: -70 });
+  reveal('.teams__title, .upcoming__title, .gear__title, .cal-head__title, .faq__title, .league-detail__title, .options__title, .tiles__title', { x: -70 });
   reveal('.league-detail__content > :not(.league-detail__title):not(.facts), .fact', { y: 36 }, 0.07);
+  reveal('.option', { y: 50 });
   reveal('.upcoming .event', { y: 40 }, 0.08);
   reveal('.gear__media', { x: -60, rotation: -3 });
   if (document.querySelector('.valk-hero')) {

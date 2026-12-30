@@ -29,8 +29,12 @@ const EVENTS_SHEET = '1BBaqKdu8yWLBfPvoFZL_DKzqxyT3NmYxRgdq_4s3PKA';
 */
 const EVENTS = [
   /* ---- Our events ---- */
+  { type: 'poway', title: 'Poway Women’s League', date: '2027-01-05', time: '21:15', repeat: 'weekly', skip: [],
+    place: 'The Rinks - Poway Ice', note: 'All skill levels.' },
   { type: 'pickup', title: 'UTC Women’s Pickup', date: '2027-01-07', time: '21:20', repeat: 'weekly', skip: [],
     place: 'UTC Ice Sports Center', note: '$35 to play, or $100 a month for unlimited games.' },
+
+  { type: 'community', title: 'Gulls Game Night', date: '2027-01-26', time: '19:00', place: 'Pechanga Arena, San Diego', note: 'We’re going as a group! San Diego Gulls vs Bakersfield Condors.', link: 'https://www.axs.com/events/1583506/san-diego-gulls-vs-bakersfield-condors-tickets?skin=sdgulls' },
 
   /* ---- Women's hockey events by others ----
      PWHL San Jose home games: https://www.oursportscentral.com/services/releases/pwhl-san-jose-announce-2026-27-regular-season-schedule/n-6418355 */
@@ -40,7 +44,7 @@ const EVENTS = [
   { type: 'community', title: 'PWHL: Hamilton at San Jose', date: '2027-01-19', time: '19:00', place: 'SAP Center, San Jose', link: 'https://www.thepwhl.com/tickets' },
   { type: 'community', title: 'PWHL: Toronto at San Jose', date: '2027-01-22', time: '19:00', place: 'SAP Center, San Jose', link: 'https://www.thepwhl.com/tickets' },
   { type: 'community', title: 'PWHL: Ottawa at San Jose', date: '2027-02-17', time: '19:00', place: 'SAP Center, San Jose', link: 'https://www.thepwhl.com/tickets' },
-  { type: 'community', title: 'PWHL in Los Angeles: Montréal vs Boston', date: '2027-02-20', time: '12:00', place: 'Crypto.com Arena, Los Angeles', note: 'Takeover Tour stop, the closest PWHL game to San Diego this season.', link: 'https://www.cryptoarena.com/events/detail/pwhl27' },
+  { type: 'community', title: 'PWHL in Los Angeles: Montréal vs Boston', date: '2027-02-20', time: '12:00', place: 'Crypto.com Arena, Los Angeles', note: 'We’re going as a group! PWHL Takeover Tour.', link: 'https://www.cryptoarena.com/events/detail/pwhl27' },
   { type: 'community', title: 'PWHL: Detroit at San Jose', date: '2027-02-21', time: '16:00', place: 'SAP Center, San Jose', link: 'https://www.thepwhl.com/tickets' },
   { type: 'community', title: 'PWHL All-Star event', date: '2027-03-07', place: 'Scotiabank Arena, Toronto', link: 'https://www.thepwhl.com/' },
   { type: 'community', title: 'PWHL: Minnesota at San Jose', date: '2027-03-18', time: '19:00', place: 'SAP Center, San Jose', link: 'https://www.thepwhl.com/tickets' },

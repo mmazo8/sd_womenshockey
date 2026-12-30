@@ -20,6 +20,12 @@
   <meta property="og:image:alt" content="A goalie defending the net during a San Diego women's ice hockey game.">
   <meta name="twitter:card" content="summary_large_image">
 
+  <!-- Drops .html from the address before Google Analytics starts, so each page is counted under one name -->
+  <script>
+    if (/(^|\.)(sdwomenshockey\.com|pages\.dev)$/.test(location.hostname) && /\.html$/.test(location.pathname)) {
+      history.replaceState(null, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
+    }
+  </script>
   <!-- Google Analytics. Only the live site is counted, not staging or local previews. -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-KBMNPXM56S"></script>
   <script>
@@ -107,10 +113,11 @@
               <a class="nav__link" href="/leagues">Women&rsquo;s Leagues</a>
               <button class="nav__more" type="button" aria-label="Show the leagues" aria-expanded="false" aria-controls="leagues-menu"></button>
               <ul class="nav__sub" id="leagues-menu">
-                <li><a class="nav__sublink" href="/leagues#poway">Poway</a></li>
-                <li><a class="nav__sublink" href="/leagues#utc">UTC Pickup</a></li>
-                <li><a class="nav__sublink" href="/leagues#skills">Skills Clinic</a></li>
-                <li><a class="nav__sublink" href="/leagues#valkyries">Valkyries</a></li>
+                <li class="nav__about"><p>Four ways to play, at two rinks. Not sure which one fits?</p><a href="/leagues">About our leagues&nbsp;<span aria-hidden="true">&rarr;</span></a></li>
+                <li><a class="nav__sublink" href="/poway"><img src="assets/menu-poway.webp" alt="" width="560" height="350" loading="lazy"><span class="nav__subname">Poway League</span><span class="nav__subtext">Tuesdays at 9:15pm</span></a></li>
+                <li><a class="nav__sublink" href="/utc"><img src="assets/menu-utc.webp" alt="" width="560" height="350" loading="lazy"><span class="nav__subname">UTC Pickup</span><span class="nav__subtext">Thursdays at 9:20pm</span></a></li>
+                <li><a class="nav__sublink" href="/skills"><img src="assets/menu-skills.webp" alt="" width="560" height="350" loading="lazy"><span class="nav__subname">Skills Clinic</span><span class="nav__subtext">All levels, at UTC</span></a></li>
+                <li><a class="nav__sublink" href="/valkyries"><img src="assets/menu-valkyries.webp" alt="" width="560" height="350" loading="lazy"><span class="nav__subname">Valkyries</span><span class="nav__subtext">Our advanced D2 team</span></a></li>
               </ul>
             </li>
             <li><a class="nav__link" href="/learn">Learn to Play</a></li>
@@ -151,21 +158,21 @@
         <h2 class="visually-hidden" id="leagues-title">Find your ice</h2>
         <ul class="tiles__row">
         <li class="tile">
-          <a class="tile__link" href="/leagues#poway">
+          <a class="tile__link" href="/poway">
             <span class="tile__media"><img src="assets/leagues-poway.webp" alt="The Rinks &mdash; Poway Ice arena exterior." width="875" height="584" loading="lazy"></span>
             <span class="tile__label">Poway League</span>
             <span class="tile__text">Join our women&rsquo;s hockey league at Poway. All skill levels are welcome!</span>
           </a>
         </li>
         <li class="tile">
-          <a class="tile__link" href="/leagues#utc">
+          <a class="tile__link" href="/utc">
             <span class="tile__media"><img src="assets/utc-ice.webp" alt="The ice rink at UTC Ice Sports Center, with the UTC Ice logo." width="875" height="700" loading="lazy"></span>
             <span class="tile__label">UTC Pickup</span>
             <span class="tile__text">Join us at the UTC ice rink for women&rsquo;s pick up hockey!</span>
           </a>
         </li>
         <li class="tile">
-          <a class="tile__link" href="/leagues#skills">
+          <a class="tile__link" href="/skills">
             <span class="tile__media"><img src="assets/gallery/photo-12.webp" alt="San Diego women's hockey players of all levels gathered on the ice." width="1600" height="1200" loading="lazy"></span>
             <span class="tile__label">Skills Clinic</span>
             <span class="tile__text">Join us at the UTC ice rink for a skills clinic of all levels!</span>

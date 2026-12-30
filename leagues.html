@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#002f6c">
-  <title>Women's Hockey Leagues in Poway &amp; UTC | San Diego Women's Ice Hockey</title>
-  <meta name="description" content="Play women's hockey in San Diego: a 3-team Poway league on Tuesday nights, and Thursday pickup at UTC Ice for $35. Ages 18+, all skill levels, no experience required.">
+  <title>Women's Hockey Leagues in San Diego | San Diego Women's Ice Hockey</title>
+  <meta name="description" content="Four ways to play women's hockey in San Diego: the Poway league, UTC pickup, a skills clinic, and the Valkyries advanced team. Ages 18+, no experience required.">
   <link rel="canonical" href="https://sdwomenshockey.com/leagues">
 
   <!-- Link previews (Instagram, iMessage, Facebook, etc.) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="San Diego Women's Ice Hockey">
-  <meta property="og:title" content="Women's Hockey Leagues in Poway &amp; UTC | San Diego Women's Ice Hockey">
-  <meta property="og:description" content="Play women's hockey in San Diego: a 3-team Poway league on Tuesday nights, and Thursday pickup at UTC Ice for $35. Ages 18+, all skill levels, no experience required.">
+  <meta property="og:title" content="Women's Hockey Leagues in San Diego | San Diego Women's Ice Hockey">
+  <meta property="og:description" content="Four ways to play women's hockey in San Diego: the Poway league, UTC pickup, a skills clinic, and the Valkyries advanced team. Ages 18+, no experience required.">
   <meta property="og:url" content="https://sdwomenshockey.com/leagues">
   <meta property="og:image" content="https://sdwomenshockey.com/assets/social-share.jpg">
   <meta property="og:image:width" content="1200">
@@ -20,6 +20,12 @@
   <meta property="og:image:alt" content="A goalie defending the net during a San Diego women's ice hockey game.">
   <meta name="twitter:card" content="summary_large_image">
 
+  <!-- Drops .html from the address before Google Analytics starts, so each page is counted under one name -->
+  <script>
+    if (/(^|\.)(sdwomenshockey\.com|pages\.dev)$/.test(location.hostname) && /\.html$/.test(location.pathname)) {
+      history.replaceState(null, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
+    }
+  </script>
   <!-- Google Analytics. Only the live site is counted, not staging or local previews. -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-KBMNPXM56S"></script>
   <script>
@@ -76,55 +82,12 @@
       "@type": "WebPage",
       "@id": "https://sdwomenshockey.com/leagues#webpage",
       "url": "https://sdwomenshockey.com/leagues",
-      "name": "Women's Hockey Leagues in Poway & UTC | San Diego Women's Ice Hockey",
-      "description": "Play women's hockey in San Diego: a 3-team Poway league on Tuesday nights, and Thursday pickup at UTC Ice for $35. Ages 18+, all skill levels, no experience required.",
+      "name": "Women's Hockey Leagues in San Diego | San Diego Women's Ice Hockey",
+      "description": "Four ways to play women's hockey in San Diego: the Poway league, UTC pickup, a skills clinic, and the Valkyries advanced team. Ages 18+, no experience required.",
       "isPartOf": {
         "@id": "https://sdwomenshockey.com/#website"
       },
       "about": {
-        "@id": "https://sdwomenshockey.com/#organization"
-      }
-    },
-    {
-      "@type": "SportsOrganization",
-      "@id": "https://sdwomenshockey.com/leagues#poway",
-      "name": "Poway Women's League",
-      "url": "https://sdwomenshockey.com/leagues#poway",
-      "sport": "Ice hockey",
-      "description": "Women's ice hockey league in Poway with 3 teams and 3 seasons a year. All levels, ages 18 and up.",
-      "parentOrganization": {
-        "@id": "https://sdwomenshockey.com/#organization"
-      },
-      "location": {
-        "@type": "Place",
-        "name": "The Rinks - Poway Ice"
-      },
-      "subOrganization": [
-        {
-          "@type": "SportsTeam",
-          "name": "Trash Bandits",
-          "sport": "Ice hockey"
-        },
-        {
-          "@type": "SportsTeam",
-          "name": "Goalden Girls",
-          "sport": "Ice hockey"
-        },
-        {
-          "@type": "SportsTeam",
-          "name": "Sirens",
-          "sport": "Ice hockey"
-        }
-      ]
-    },
-    {
-      "@type": "SportsTeam",
-      "@id": "https://sdwomenshockey.com/valkyries#team",
-      "name": "Valkyries",
-      "url": "https://sdwomenshockey.com/valkyries",
-      "sport": "Ice hockey",
-      "description": "Advanced D2 team, fully women, that plays coed on weekends in the Copper division at The Rinks - Poway Ice.",
-      "parentOrganization": {
         "@id": "https://sdwomenshockey.com/#organization"
       }
     }
@@ -150,10 +113,11 @@
               <a class="nav__link" href="/leagues" aria-current="page">Women&rsquo;s Leagues</a>
               <button class="nav__more" type="button" aria-label="Show the leagues" aria-expanded="false" aria-controls="leagues-menu"></button>
               <ul class="nav__sub" id="leagues-menu">
-                <li><a class="nav__sublink" href="/leagues#poway">Poway</a></li>
-                <li><a class="nav__sublink" href="/leagues#utc">UTC Pickup</a></li>
-                <li><a class="nav__sublink" href="/leagues#skills">Skills Clinic</a></li>
-                <li><a class="nav__sublink" href="/leagues#valkyries">Valkyries</a></li>
+                <li class="nav__about"><p>Four ways to play, at two rinks. Not sure which one fits?</p><a href="/leagues">About our leagues&nbsp;<span aria-hidden="true">&rarr;</span></a></li>
+                <li><a class="nav__sublink" href="/poway"><img src="assets/menu-poway.webp" alt="" width="560" height="350" loading="lazy"><span class="nav__subname">Poway League</span><span class="nav__subtext">Tuesdays at 9:15pm</span></a></li>
+                <li><a class="nav__sublink" href="/utc"><img src="assets/menu-utc.webp" alt="" width="560" height="350" loading="lazy"><span class="nav__subname">UTC Pickup</span><span class="nav__subtext">Thursdays at 9:20pm</span></a></li>
+                <li><a class="nav__sublink" href="/skills"><img src="assets/menu-skills.webp" alt="" width="560" height="350" loading="lazy"><span class="nav__subname">Skills Clinic</span><span class="nav__subtext">All levels, at UTC</span></a></li>
+                <li><a class="nav__sublink" href="/valkyries"><img src="assets/menu-valkyries.webp" alt="" width="560" height="350" loading="lazy"><span class="nav__subname">Valkyries</span><span class="nav__subtext">Our advanced D2 team</span></a></li>
               </ul>
             </li>
             <li><a class="nav__link" href="/learn">Learn to Play</a></li>
@@ -175,13 +139,12 @@
 
     <!-- ===================== MAIN ===================== -->
     <main id="main">
-      <!-- ===== LEAGUE INTRO ===== -->
-      <section class="hero hero--page" aria-labelledby="league-hero-title">
+      <section class="hero hero--page" aria-labelledby="page-title">
         <div class="hero__photo">
           <img class="hero__img" src="assets/league-hero.webp" alt="The San Diego women's hockey teams gathered on the ice for a group photo." width="1600" height="907" fetchpriority="high">
         </div>
         <div class="hero__content">
-          <h1 class="hero__title" id="league-hero-title"><span class="line"><span>Come play</span></span> <span class="line"><span>with us</span></span></h1>
+          <h1 class="hero__title" id="page-title"><span class="line"><span>Women&rsquo;s</span></span> <span class="line"><span>Leagues</span></span></h1>
           <div class="hero__lead">
             <p class="hero__text">We&rsquo;re always looking for new players to grow the women&rsquo;s hockey community in San Diego. No experience required.</p>
             <a href="/contact" class="btn btn--accent">Join our league&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
@@ -189,109 +152,92 @@
         </div>
       </section>
 
-      <!-- ===== POWAY WOMEN'S LEAGUE ===== -->
-      <section class="league-detail" id="poway" aria-labelledby="poway-title">
+      <section class="league-detail" aria-labelledby="about-title">
         <span class="watermark" data-watermark aria-hidden="true">San&nbsp;Diego Women&rsquo;s Hockey</span>
         <div class="container league-detail__inner">
           <div class="league-detail__content">
-            <h2 class="league-detail__title" id="poway-title">Poway Women&rsquo;s League</h2>
-            <p class="league-detail__lead">Our Poway league plays on Tuesday nights, with 3 seasons a year. All skill levels are welcome.</p>
+            <h2 class="league-detail__title" id="about-title">Women&rsquo;s hockey in San Diego</h2>
+            <p>San Diego Women&rsquo;s Ice Hockey is a league for women of all skill levels to play, improve, and be part of the game.</p>
+            <p>There are four ways to play, at two rinks. The Poway league, UTC pickup and the skills clinic are open to every level. The Valkyries are our advanced team.</p>
             <ul class="facts">
-              <li class="fact"><span class="fact__big">9:15pm</span> <span class="fact__small">Tuesdays</span></li>
-              <li class="fact"><span class="fact__big">15 games</span> <span class="fact__small">per season</span></li>
-              <li class="fact"><span class="fact__big">3 teams</span> <span class="fact__small">all skill levels</span></li>
+              <li class="fact"><span class="fact__big">4 ways</span> <span class="fact__small">to play</span></li>
+              <li class="fact"><span class="fact__big">2 rinks</span> <span class="fact__small">Poway and UTC</span></li>
+              <li class="fact"><span class="fact__big">18+</span> <span class="fact__small">all levels</span></li>
             </ul>
-            <ul class="league-detail__teams" aria-label="Teams">
-              <li class="tag tag--bandits">Trash Bandits</li>
-              <li class="tag tag--goalden">Goalden Girls</li>
-              <li class="tag tag--sirens">Sirens</li>
-            </ul>
-            <p>You play 2 weeks on and one week off, but are welcome to sub in for another team so you can still play every week.</p>
-            <p>All levels and age ranges (18+). Requires USA hockey membership and HECC gear.</p>
+            <p>To play, you need a USA Hockey membership and HECC gear.</p>
             <div class="btn-row">
-              <a href="/contact" class="btn btn--primary">Join our Poway league&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
-              <a href="/calendar?show=poway" class="btn btn--white">See dates</a>
+              <a href="#options" class="btn btn--primary">Pick your game</a>
+              <a href="/calendar" class="btn btn--white">See the calendar</a>
             </div>
           </div>
           <div class="league-detail__media">
-            <img src="assets/poway-logo.webp" alt="The Rinks &mdash; Poway Ice logo." width="920" height="846" loading="lazy">
-            <img class="league-detail__photo" src="assets/poway-costumes.webp" alt="Goalden Girls players in chef, hot dog, shark and banana costumes goofing around on the ice at Poway." width="900" height="893" loading="lazy">
+            <img class="league-detail__photo league-detail__photo--big" src="assets/gallery/photo-11.webp" alt="Teammates in green jerseys posing with their goalie." width="1024" height="768" loading="lazy">
           </div>
         </div>
       </section>
 
-      <!-- ===== TEAMS — the Poway teams; cards stack on top of each other while scrolling ===== -->
-      <section class="teams" id="teams" aria-labelledby="teams-title">
+      <!-- ===== THE FOUR OPTIONS — each has its own page; update both when details change ===== -->
+      <section class="options" id="options" aria-labelledby="options-title">
         <div class="container">
-          <h2 class="teams__title" id="teams-title">Meet the Poway teams</h2>
-          <ul class="teams__stack">
-          <li class="team team--bandits">
-            <h3 class="team__name">Trash Bandits</h3>
-            <div class="team__media"><img src="assets/gallery/photo-11.webp" alt="Trash Bandits players in green jerseys posing with their goalie." width="1024" height="768" loading="lazy"></div>
-          </li>
-          <li class="team team--goalden">
-            <h3 class="team__name">Goalden Girls</h3>
-            <div class="team__media"><img src="assets/gallery/photo-1.webp" alt="The Goalden Girls in yellow jerseys posing on the ice." width="1600" height="1200" loading="lazy"></div>
-          </li>
-          <li class="team team--sirens">
-            <h3 class="team__name">Sirens</h3>
-            <div class="team__media"><img src="assets/hero.webp" alt="Sirens players in blue jerseys defending their net." width="1252" height="851" loading="lazy"></div>
-          </li>
+          <h2 class="options__title" id="options-title">Pick your game</h2>
+          <ul class="options__grid">
+            <li class="option option--poway" id="poway">
+              <a class="option__media" href="/poway" tabindex="-1" aria-hidden="true"><img src="assets/leagues-poway.webp" alt="" width="875" height="584" loading="lazy"></a>
+              <div class="option__body">
+                <h3 class="option__name">Poway League</h3>
+                <p>Our league: three teams in green, yellow and blue who play each other all season.</p>
+                <dl class="option__facts">
+                  <div><dt>When</dt><dd>Tuesdays, 9:15pm</dd></div>
+                  <div><dt>Where</dt><dd>The Rinks &ndash; Poway Ice</dd></div>
+                  <div><dt>Level</dt><dd>All skill levels</dd></div>
+                  <div><dt>Cost</dt><dd>Ask us</dd></div>
+                </dl>
+                <a href="/poway" class="btn btn--accent">See Poway League&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+              </div>
+            </li>
+            <li class="option option--utc" id="utc">
+              <a class="option__media" href="/utc" tabindex="-1" aria-hidden="true"><img src="assets/utc-ice.webp" alt="" width="875" height="700" loading="lazy"></a>
+              <div class="option__body">
+                <h3 class="option__name">UTC Pickup</h3>
+                <p>Pick up games, light vs dark. Pay for one night or a whole month.</p>
+                <dl class="option__facts">
+                  <div><dt>When</dt><dd>Thursdays, 9:20pm</dd></div>
+                  <div><dt>Where</dt><dd>UTC Ice Sports Center</dd></div>
+                  <div><dt>Level</dt><dd>All skill levels</dd></div>
+                  <div><dt>Cost</dt><dd>$35, or $100 a month</dd></div>
+                </dl>
+                <a href="/utc" class="btn btn--accent">See UTC Pickup&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+              </div>
+            </li>
+            <li class="option option--skills" id="skills">
+              <a class="option__media" href="/skills" tabindex="-1" aria-hidden="true"><img src="assets/gallery/photo-12.webp" alt="" width="1600" height="1200" loading="lazy"></a>
+              <div class="option__body">
+                <h3 class="option__name">Skills Clinic</h3>
+                <p>Time on the ice to work on your skills, with players of all levels.</p>
+                <dl class="option__facts">
+                  <div><dt>When</dt><dd>Dates coming</dd></div>
+                  <div><dt>Where</dt><dd>UTC Ice Sports Center</dd></div>
+                  <div><dt>Level</dt><dd>All levels</dd></div>
+                  <div><dt>Cost</dt><dd>Ask us</dd></div>
+                </dl>
+                <a href="/skills" class="btn btn--accent">See Skills Clinic&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+              </div>
+            </li>
+            <li class="option option--valkyries" id="valkyries">
+              <a class="option__media" href="/valkyries" tabindex="-1" aria-hidden="true"><img src="assets/valkyries-team-tile.webp" alt="" width="1000" height="789" loading="lazy"></a>
+              <div class="option__body">
+                <h3 class="option__name">Valkyries</h3>
+                <p>Our advanced D2 team. Fully women, playing coed in the Copper division.</p>
+                <dl class="option__facts">
+                  <div><dt>When</dt><dd>Weekends, from late January</dd></div>
+                  <div><dt>Where</dt><dd>The Rinks &ndash; Poway Ice</dd></div>
+                  <div><dt>Level</dt><dd>Advanced</dd></div>
+                  <div><dt>Cost</dt><dd>Around $575 a season</dd></div>
+                </dl>
+                <a href="/valkyries" class="btn btn--accent">See Valkyries&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+              </div>
+            </li>
           </ul>
-        </div>
-      </section>
-
-      <!-- ===== UTC PICK UP HOCKEY & CLINIC ===== -->
-      <section class="league-detail league-detail--alt" id="utc" aria-labelledby="utc-title">
-        <span class="watermark" data-watermark aria-hidden="true">San&nbsp;Diego Women&rsquo;s Hockey</span>
-        <div class="container league-detail__inner">
-          <div class="league-detail__content">
-            <h2 class="league-detail__title" id="utc-title">UTC Pick Up Hockey &amp; Clinic</h2>
-            <p class="league-detail__lead">We have women&rsquo;s pick up hockey and clinic at the UTC ice rink. Pick up is 2 teams, light vs dark.</p>
-            <ul class="facts" aria-label="Pick up hockey">
-              <li class="fact"><span class="fact__big">9:20pm</span> <span class="fact__small">Thursdays</span></li>
-              <li class="fact"><span class="fact__big">$35</span> <span class="fact__small">to play</span></li>
-              <li class="fact"><span class="fact__big">$100</span> <span class="fact__small">a month, unlimited games</span></li>
-            </ul>
-            <p>All levels and age ranges (18+). Requires USA hockey membership and HECC gear.</p>
-            <div class="btn-row">
-              <a href="/contact" class="btn btn--accent">Join our UTC games&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
-              <a href="/calendar?show=pickup" class="btn btn--white">See dates</a>
-            </div>
-            <div class="league-detail__part" id="skills">
-              <h3>Skills Clinic</h3>
-              <p>We also run a skills clinic at the UTC ice rink, for all levels. <a href="/contact">Send us a message</a> to hear about the next one.</p>
-            </div>
-          </div>
-          <div class="league-detail__media">
-            <img src="assets/utc-logo.webp" alt="UTC Ice Sports Center logo." width="684" height="579" loading="lazy">
-            <img class="league-detail__photo" src="assets/utc-costumes.webp" alt="Players in costume, including a banana, a witch and a ghost, posing at the UTC ice rink." width="900" height="705" loading="lazy">
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== VALKYRIES ===== -->
-      <section class="league-detail league-detail--dark" id="valkyries" aria-labelledby="valkyries-title">
-        <span class="watermark" data-watermark aria-hidden="true">San&nbsp;Diego Women&rsquo;s Hockey</span>
-        <div class="container league-detail__inner">
-          <div class="league-detail__content">
-            <h2 class="league-detail__title" id="valkyries-title">Valkyries</h2>
-            <p class="league-detail__lead">Our advanced D2 team, fully women. The Valkyries play coed on weekends in the Copper division at Poway Ice.</p>
-            <ul class="facts">
-              <li class="fact"><span class="fact__big">15 games</span> <span class="fact__small">in 15 weeks</span></li>
-              <li class="fact"><span class="fact__big">$575</span> <span class="fact__small">or so per player, less with more players</span></li>
-            </ul>
-            <p>The next season starts in late January. The exact date is coming soon.</p>
-            <p>Played varsity, AAA or college hockey? Tell us on the form and choose &ldquo;Yes&rdquo; for the Valkyries.</p>
-            <div class="btn-row">
-              <a href="/contact" class="btn btn--accent">Join the Valkyries&nbsp;<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
-              <a href="/valkyries" class="btn btn--white">Meet the team</a>
-            </div>
-          </div>
-          <div class="league-detail__media">
-            <img src="assets/valkyries-logo.svg" alt="Valkyries logo." width="983" height="328" loading="lazy">
-            <img class="league-detail__photo" src="assets/valkyries-team-tile.webp" alt="The Valkyries women&rsquo;s hockey team in black, gold and blue jerseys, posing together on the ice." width="1000" height="789" loading="lazy">
-          </div>
         </div>
       </section>
 
@@ -306,7 +252,7 @@
             </details>
             <details class="faq__item">
               <summary class="faq__question"><h3>Where do you play?</h3></summary>
-              <p>We play at two rinks: the Poway Women&rsquo;s League and the Valkyries are at The Rinks &ndash; Poway Ice, and women&rsquo;s pick up hockey and the skills clinic are at UTC Ice Sports Center.</p>
+              <p>We play at two rinks: the <a href="/poway">Poway Women&rsquo;s League</a> and the <a href="/valkyries">Valkyries</a> are at The Rinks &ndash; Poway Ice, and women&rsquo;s <a href="/utc">pick up hockey</a> and the <a href="/skills">skills clinic</a> are at UTC Ice Sports Center.</p>
             </details>
             <details class="faq__item">
               <summary class="faq__question"><h3>How does the Poway Women&rsquo;s League work?</h3></summary>
