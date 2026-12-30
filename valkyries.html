@@ -20,6 +20,16 @@
   <meta property="og:image:alt" content="A goalie defending the net during a San Diego women's ice hockey game.">
   <meta name="twitter:card" content="summary_large_image">
 
+  <!-- Google Analytics. Only the live site is counted, not staging or local previews. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KBMNPXM56S"></script>
+  <script>
+    window['ga-disable-G-KBMNPXM56S'] = !/(^|\.)sdwomenshockey\.com$/.test(location.hostname);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KBMNPXM56S');
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400&amp;family=Archivo:ital,wdth,wght@1,62..125,900&amp;display=swap">
@@ -208,6 +218,7 @@
           </ul>
         </div>
         <p class="site-footer__copy">&copy; <span id="year">2026</span> San Diego Women&rsquo;s Ice Hockey. All rights reserved.</p>
+        <p class="site-footer__copy">This site uses Google Analytics cookies to count visits and see which pages people use. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses this data</a></p>
       </div>
     </footer>
   </div>

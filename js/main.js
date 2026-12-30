@@ -206,6 +206,11 @@ const GALLERY_ITEMS = [
   });
 })();
 
+/* Tell Google Analytics that a contact form was sent. None of the answers are included. */
+document.querySelectorAll('.contact-form').forEach((form) => form.addEventListener('submit', () => {
+  if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_name: 'contact' });
+}));
+
 /* Footer year */
 (function () {
   const el = document.getElementById('year');

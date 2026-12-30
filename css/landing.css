@@ -1185,6 +1185,8 @@ button.cal__day:hover { background: #dfeafa; }
 }
 .site-footer__social a:hover { background: #fff; }
 .site-footer__copy { max-width: none; font-size: var(--fs-xs); color: var(--color-secondary); }
+.site-footer__copy + .site-footer__copy { margin-top: calc(-1 * var(--space-4)); }
+.site-footer__copy a { color: inherit; text-decoration: underline; }
 
 @media (min-width: 861px) {
   .site-footer__inner { grid-template-columns: 1fr auto auto; align-items: center; }
